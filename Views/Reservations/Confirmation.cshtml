@@ -1,0 +1,220 @@
+
+@model Tazkara.Models.Reservation
+@using Tazkara.Models.Enums
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Confirmation de réservation";
+
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+
+    var isPending = Model.Status == ReservationStatus.Pending;
+
+    var isExpired = DateTimeOffset.UtcNow >= Model.ExpiresAt;
+
+    var statusLabel = Model.Status switch
+    {
+        ReservationStatus.Pending => isExpired
+            ? "Délai dépassé" : "En attente de paiement",
+        ReservationStatus.Confirmed => "Confirmée",
+        ReservationStatus.Cancelled => "Annulée",
+        ReservationStatus.Expired => "Expirée",
+        _ => "Inconnu"
+    };
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/reservation.css"
+          asp-append-version="true" />
+}
+
+<div class="reservation-container">
+
+    <div class="reservation-heading">
+
+        <div class="reservation-icon">
+            <i class="bi bi-ticket-perforated"></i>
+        </div>
+
+        <span class="reservation-tag">TAZKARA BOOKING</span>
+
+        <h1>Votre réservation</h1>
+
+        <p>Retrouvez toutes les informations de votre réservation.</p>
+
+    </div>
+
+    <div class="reservation-grid">
+
+        <section class="reservation-card">
+
+            <div class="reservation-card-header">
+
+                <h2>Détails de la réservation</h2>
+
+                <span class="reservation-status">
+                    @statusLabel
+                </span>
+
+            </div>
+
+            <div class="reservation-reference">
+                <span>Référence de réservation</span>
+                <strong>@Model.Id.ToString().ToUpperInvariant()</strong>
+            </div>
+
+            <div class="reservation-event">
+
+                <h2>@Model.Event.Title</h2>
+
+                <p>
+                    <i class="bi bi-calendar-event"></i>
+                    @Model.Event.StartDate.ToString("dd MMMM yyyy", culture)
+                </p>
+
+                <p>
+                    <i class="bi bi-geo-alt"></i>
+                    @Model.Event.Location, @Model.Event.City
+                </p>
+
+            </div>
+
+            <h3>Vos billets</h3>
+
+            <div class="reservation-tickets">
+
+                @foreach (var line in Model.Lines)
+                {
+                    <div class="reservation-ticket">
+
+                        <div>
+                            <strong>@line.TicketType.Name</strong>
+
+                            <p>
+                                @line.Quantity ×
+                                @line.UnitPrice.ToString("N2", culture) DH
+                            </p>
+                        </div>
+
+                        <strong>
+                            @line.CalculateSubtotal().ToString("N2", culture) DH
+                        </strong>
+
+                    </div>
+                }
+
+            </div>
+
+            <div class="reservation-total">
+                <span>Montant total</span>
+                <strong>
+                    @Model.TotalAmount.ToString("N2", culture) DH
+                </strong>
+            </div>
+
+        </section>
+
+        <aside class="reservation-card payment-card">
+
+            <h2>Récapitulatif</h2>
+
+            @if (isPending && !isExpired)
+            {
+                <div class="countdown-panel">
+
+                    <i class="bi bi-clock"></i>
+
+                    <p>Temps restant pour payer</p>
+
+                    <strong id="reservationCountdown"
+                            data-expires-at="@Model.ExpiresAt.ToString("O")">
+                        --:--
+                    </strong>
+
+                </div>
+
+                <p id="reservationMessage"
+                   class="payment-description">
+                    Vos billets sont temporairement réservés.
+                    Finalisez votre paiement avant la fin du délai.
+                </p>
+
+                
+@if (TempData["PaymentError"] is string paymentError)
+{
+    <div class="payment-error" role="alert">
+        <i class="bi bi-exclamation-circle"></i>
+        @paymentError
+    </div>
+}
+
+<div class="simulation-notice">
+    <i class="bi bi-info-circle"></i>
+    <div>
+        <strong>Mode simulation</strong>
+        <p>Aucune transaction bancaire réelle ne sera effectuée.</p>
+    </div>
+</div>
+
+<form asp-controller="Payments"
+      asp-action="Process"
+      asp-antiforgery="true"
+      method="post"
+      id="paymentForm">
+
+    <input type="hidden"
+           name="reservationId"
+           value="@Model.Id" />
+
+    <button type="submit"
+            id="paymentButton"
+            class="payment-button">
+        <i class="bi bi-credit-card"></i>
+        Simuler le paiement
+    </button>
+
+</form>
+
+<p class="payment-note">
+    <i class="bi bi-shield-lock"></i>
+    Paiement simulé et réservation sécurisée.
+</p>
+
+            }
+            else
+            {
+                <p class="payment-description">
+                    Statut actuel : @statusLabel
+                </p>
+            }
+
+            <div class="reservation-security">
+                <i class="bi bi-shield-check"></i>
+
+                <div>
+                    <strong>Réservation sécurisée</strong>
+                    <p>Vos informations sont protégées.</p>
+                </div>
+            </div>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               class="reservation-back">
+
+                <i class="bi bi-arrow-left"></i>
+                Retour aux événements
+
+            </a>
+
+        </aside>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/reservation.js"
+            asp-append-version="true"></script>
+}
+

@@ -2,11 +2,22 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Tazkara.Data;
 using Tazkara.Models;
+using Tazkara.Services;
+using QuestPDF.Infrastructure;
 
+QuestPDF.Settings.License = LicenseType.Community;
 var builder = WebApplication.CreateBuilder(args);
 
 // MVC
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<ReservationService>();
+builder.Services.AddScoped<ReservationExpirationService>();
+builder.Services.AddScoped<PaymentService>();
+builder.Services.AddScoped<QrCodeService>();
+builder.Services.AddScoped<TicketPdfService>();
+
+builder.Services.AddHostedService<ReservationExpirationWorker>();
 
 // PostgreSQL
 var connectionString =
@@ -60,6 +71,8 @@ if (app.Environment.IsDevelopment())
 {
     await IdentitySeeder.SeedAdminAsync(
         app.Services, app.Configuration);
+
+    await DemoDataSeeder.SeedAsync(app.Services);
 }
 
 // Error handling

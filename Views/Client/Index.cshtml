@@ -1,0 +1,454 @@
+
+
+@model Tazkara.ViewModels.ClientDashboardViewModel
+@using Tazkara.Models.Enums
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Mon espace";
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/client-dashboard.css"
+          asp-append-version="true" />
+}
+
+<section class="client-dashboard">
+
+    <!-- EN-TETE -->
+
+    <div class="dashboard-header">
+        <span class="dashboard-label">
+            ESPACE PERSONNEL
+        </span>
+
+        <h1>Bonjour, @Model.ClientName</h1>
+
+        <p>
+            Retrouvez vos réservations, vos billets
+            et vos prochaines expériences.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="dashboard-primary-button">
+            <i class="bi bi-compass"></i>
+            Découvrir les événements
+        </a>
+    </div>
+
+    <!-- STATISTIQUES -->
+
+    <div class="dashboard-stats">
+
+        <article class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+            <span>Mes réservations</span>
+            <strong>@Model.TotalReservations</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <span>Réservations confirmées</span>
+            <strong>@Model.ConfirmedReservations</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon orange">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <span>En attente</span>
+            <strong>@Model.PendingReservations</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-ticket-perforated"></i>
+            </div>
+            <span>Total des billets</span>
+            <strong>@Model.TotalTickets</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-shield-check"></i>
+            </div>
+            <span>Billets disponibles</span>
+            <strong>@Model.ValidTickets</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <span>Total payé (simulé)</span>
+            <strong>
+                @Model.TotalSpent.ToString("N2", culture) DH
+            </strong>
+        </article>
+
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <nav class="dashboard-tabs">
+        <a href="#mes-reservations">
+            <i class="bi bi-calendar-check"></i>
+            Mes réservations
+        </a>
+
+        <a href="#mes-billets">
+            <i class="bi bi-ticket-perforated"></i>
+            Mes billets
+        </a>
+    </nav>
+
+    <!-- MES RESERVATIONS -->
+
+    <section id="mes-reservations"
+             class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Mes réservations</h2>
+                <p>Consultez l'historique de vos réservations.</p>
+            </div>
+
+            <span class="dashboard-count">
+                @Model.TotalReservations
+            </span>
+        </div>
+
+        @if (!Model.Reservations.Any())
+        {
+            <div class="dashboard-empty">
+                <i class="bi bi-calendar-x"></i>
+
+                <h3>Aucune réservation</h3>
+
+                <p>
+                    Vous n'avez pas encore réservé
+                    de billets.
+                </p>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="dashboard-primary-button">
+                    Explorer les événements
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="dashboard-filters" id="reservationFilters">
+    <button type="button" class="filter-button active"
+            data-filter="all">Toutes</button>
+
+    <button type="button" class="filter-button"
+            data-filter="confirmed">Confirmées</button>
+
+    <button type="button" class="filter-button"
+            data-filter="pending">En attente</button>
+
+    <button type="button" class="filter-button"
+            data-filter="expired">Expirées</button>
+
+    <button type="button" class="filter-button"
+            data-filter="cancelled">Annulées</button>
+</div>
+
+            <div class="reservation-list">
+
+                @foreach (var reservation in Model.Reservations)
+                {
+                    var statusLabel = reservation.Status switch
+                    {
+                        ReservationStatus.Confirmed => "Confirmée",
+                        ReservationStatus.Pending => "En attente",
+                        ReservationStatus.Cancelled => "Annulée",
+                        ReservationStatus.Expired => "Expirée",
+                        _ => "Inconnu"
+                    };
+
+                    var statusClass = reservation.Status switch
+                    {
+                        ReservationStatus.Confirmed => "confirmed",
+                        ReservationStatus.Pending => "pending",
+                        ReservationStatus.Cancelled => "cancelled",
+                        ReservationStatus.Expired => "expired",
+                        _ => "unknown"
+                    };
+
+                    <article class="dashboard-reservation"
+                             data-status="@statusClass">
+
+                        <div class="reservation-event-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                        <div class="reservation-main">
+
+                            <span class="dashboard-status @statusClass">
+                                @statusLabel
+                            </span>
+
+                            <h3>@reservation.EventTitle</h3>
+
+                            <div class="reservation-meta">
+
+                                <span>
+                                    <i class="bi bi-geo-alt"></i>
+                                    @reservation.City
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-calendar3"></i>
+                                    @reservation.EventDate.ToString(
+                                        "dd MMMM yyyy", culture)
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-ticket"></i>
+                                    @reservation.TicketQuantity billet(s)
+                                </span>
+
+                            </div>
+
+                            <span class="reservation-reference">
+                                Réf. @reservation.Id.ToString("N")
+                                    .Substring(0, 12)
+                                    .ToUpperInvariant()
+                            </span>
+
+                        </div>
+
+                        <div class="reservation-right">
+
+                            <strong class="reservation-amount">
+                                @reservation.TotalAmount.ToString(
+                                    "N2", culture) DH
+                            </strong>
+
+                            @if (reservation.CanPay)
+                            {
+                                <a asp-controller="Reservations"
+                                   asp-action="Confirmation"
+                                   asp-route-id="@reservation.Id"
+                                   class="dashboard-primary-button">
+                                    <i class="bi bi-credit-card"></i>
+                                    Finaliser le paiement
+                                </a>
+                            }
+                            else if (
+                                reservation.Status ==
+                                    ReservationStatus.Confirmed &&
+                                reservation.PaymentId.HasValue)
+                            {
+                                <a asp-controller="Payments"
+                                   asp-action="Success"
+                                   asp-route-id="@reservation.PaymentId"
+                                   class="dashboard-secondary-button">
+                                    <i class="bi bi-ticket-perforated"></i>
+                                    Consulter mes billets
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="reservation-closed">
+                                    Réservation clôturée
+                                </span>
+                            }
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <!-- MES BILLETS -->
+
+    <section id="mes-billets"
+             class="dashboard-section">
+
+        <div class="dashboard-section-heading">
+            <div>
+                <h2>Mes billets</h2>
+                <p>
+                    Retrouvez vos billets électroniques
+                    et leurs QR Codes.
+                </p>
+            </div>
+
+            <span class="dashboard-count">
+                @Model.TotalTickets
+            </span>
+        </div>
+
+        @if (!Model.Tickets.Any())
+        {
+            <div class="dashboard-empty">
+                <i class="bi bi-ticket-perforated"></i>
+                <h3>Aucun billet disponible</h3>
+                <p>
+                    Vos billets apparaîtront ici
+                    après confirmation du paiement.
+                </p>
+            </div>
+        }
+        else
+        {
+            <div class="dashboard-filters" id="ticketFilters">
+    <button type="button" class="filter-button active"
+            data-filter="all">Tous</button>
+
+    <button type="button" class="filter-button"
+            data-filter="confirmed">Valides</button>
+
+    <button type="button" class="filter-button"
+            data-filter="expired">Utilisés</button>
+
+    <button type="button" class="filter-button"
+            data-filter="cancelled">Annulés</button>
+</div>
+
+            <div class="dashboard-ticket-grid">
+
+                @foreach (var ticket in Model.Tickets)
+                {
+                    var ticketStatus = ticket.Status switch
+                    {
+                        TicketStatus.Valid => "Valide",
+                        TicketStatus.Used => "Utilisé",
+                        TicketStatus.Cancelled => "Annulé",
+                        _ => "Inconnu"
+                    };
+
+                    var ticketClass = ticket.Status switch
+                    {
+                        TicketStatus.Valid => "confirmed",
+                        TicketStatus.Used => "expired",
+                        TicketStatus.Cancelled => "cancelled",
+                        _ => "unknown"
+                    };
+
+                    <article class="dashboard-ticket"
+                             data-status="@ticketClass">
+
+                        <div class="dashboard-ticket-header">
+
+                            <strong class="dashboard-ticket-brand">
+                                TAZ<span>KARA</span>
+                            </strong>
+
+                            <span class="dashboard-status @ticketClass">
+                                @ticketStatus
+                            </span>
+
+                        </div>
+
+                        <div class="dashboard-ticket-body">
+
+                            <span class="dashboard-ticket-type">
+                                @ticket.TicketType
+                            </span>
+
+                            <h3>@ticket.EventTitle</h3>
+
+                            <p>
+                                <i class="bi bi-calendar-event"></i>
+                                @ticket.EventDate.ToString(
+                                    "dd MMMM yyyy", culture)
+                            </p>
+
+                            <p>
+                                <i class="bi bi-geo-alt"></i>
+                                @ticket.Location, @ticket.City
+                            </p>
+
+                            <strong class="dashboard-ticket-price">
+                                @ticket.Price.ToString(
+                                    "N2", culture) DH
+                            </strong>
+
+                        </div>
+
+                        <div class="dashboard-ticket-separator"></div>
+
+                        <div class="dashboard-ticket-footer">
+
+                            @if (ticket.CanDownload)
+                            {
+                                <div class="dashboard-ticket-qr">
+
+                                    <img src="@Url.Action(
+                                             "QrCode",
+                                             "Tickets",
+                                             new { id = ticket.Id })"
+                                         alt="QR Code du billet"
+                                         width="150"
+                                         height="150"
+                                         loading="lazy" />
+
+                                </div>
+
+                                <span class="dashboard-qr-note">
+                                    À présenter à l'entrée.
+                                </span>
+
+                                <a asp-controller="Tickets"
+                                   asp-action="DownloadPdf"
+                                   asp-route-id="@ticket.Id"
+                                   class="dashboard-primary-button">
+
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                    Télécharger le PDF
+
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="dashboard-ticket-unavailable">
+                                    <i class="bi bi-lock"></i>
+                                    Billet indisponible
+                                </div>
+                            }
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <div class="dashboard-security-notice">
+        <i class="bi bi-shield-lock"></i>
+
+        <div>
+            <strong>Votre sécurité est importante.</strong>
+            <p>
+                Ne partagez jamais vos QR Codes.
+                Tous les paiements effectués sur TAZKARA
+                sont simulés dans le cadre du projet.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+@section Scripts {
+    <script src="~/js/client-dashboard.js"
+            asp-append-version="true"></script>
+}

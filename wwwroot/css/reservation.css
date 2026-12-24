@@ -1,0 +1,380 @@
+
+
+
+.reservation-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 65px 24px 90px;
+    color: #f8fafc;
+}
+
+.reservation-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.reservation-icon {
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    background: rgba(37, 99, 235, .12);
+    border: 1px solid rgba(37, 99, 235, .4);
+    border-radius: 22px;
+    color: #60a5fa;
+    font-size: 34px;
+}
+
+.reservation-tag {
+    color: #60a5fa;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.reservation-heading h1 {
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.reservation-heading p {
+    color: #94a3b8;
+}
+
+.reservation-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    align-items: start;
+    gap: 28px;
+}
+
+.reservation-card {
+    background: #111827;
+    border: 1px solid #1e293b;
+    border-radius: 18px;
+    padding: 30px;
+    min-width: 0;
+}
+
+.reservation-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.reservation-card h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.reservation-status {
+    background: rgba(234, 179, 8, .1);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, .25);
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+.reservation-reference {
+    background: #080b12;
+    border: 1px dashed #334155;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 28px;
+}
+
+.reservation-reference span {
+    display: block;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.reservation-reference strong {
+    color: #60a5fa;
+    font-family: monospace;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.reservation-event {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.reservation-event h2 {
+    margin-bottom: 18px;
+}
+
+.reservation-event p {
+    color: #94a3b8;
+    margin: 10px 0;
+}
+
+.reservation-event i {
+    color: #60a5fa;
+    margin-right: 8px;
+}
+
+.reservation-card h3 {
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.reservation-ticket {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: #0d111c;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 12px;
+}
+
+.reservation-ticket p {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 7px 0 0;
+}
+
+.reservation-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-top: 1px solid #1e293b;
+    margin-top: 25px;
+    padding-top: 25px;
+}
+
+.reservation-total strong {
+    color: #60a5fa;
+    font-size: 26px;
+}
+
+.payment-card {
+    position: sticky;
+    top: 100px;
+}
+
+.countdown-panel {
+    background: rgba(37, 99, 235, .08);
+    border: 1px solid rgba(37, 99, 235, .3);
+    border-radius: 14px;
+    padding: 25px 15px;
+    margin: 25px 0;
+    text-align: center;
+}
+
+.countdown-panel i {
+    font-size: 24px;
+    color: #60a5fa;
+}
+
+.countdown-panel p {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 10px 0;
+}
+
+.countdown-panel strong {
+    display: block;
+    color: #60a5fa;
+    font-size: 44px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-panel.expired strong {
+    color: #ef4444;
+}
+
+.payment-description {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.payment-button {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+}
+
+.payment-button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.payment-note {
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.reservation-security {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border-top: 1px solid #1e293b;
+    padding-top: 25px;
+    margin-top: 25px;
+}
+
+.reservation-security i {
+    color: #22c55e;
+    font-size: 28px;
+}
+
+.reservation-security strong {
+    font-size: 14px;
+}
+
+.reservation-security p {
+    font-size: 12px;
+    color: #94a3b8;
+    margin: 5px 0 0;
+}
+
+.reservation-back {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    color: #94a3b8;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.reservation-back:hover {
+    color: #60a5fa;
+}
+
+@media (max-width: 900px) {
+    .reservation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-card {
+        position: static;
+    }
+}
+
+@media (max-width: 500px) {
+    .reservation-container {
+        padding: 35px 15px;
+    }
+
+    .reservation-card {
+        padding: 20px;
+    }
+
+    .reservation-total strong {
+        font-size: 21px;
+    }
+}
+
+
+
+.simulation-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    margin: 20px 0;
+    background: rgba(37, 99, 235, 0.08);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 12px;
+    color: #93c5fd;
+}
+
+.simulation-notice > i {
+    font-size: 20px;
+}
+
+.simulation-notice strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.simulation-notice p {
+    margin: 6px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.payment-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    margin: 16px 0;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 10px;
+    color: #fca5a5;
+    font-size: 14px;
+}
+
+#paymentForm {
+    width: 100%;
+}
+
+#paymentForm .payment-button {
+    width: 100%;
+    cursor: pointer;
+}
+
+#paymentForm .payment-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.payment-note {
+    text-align: center;
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 15px;
+}
+
+
+.payment-spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: payment-spin 0.7s linear infinite;
+}
+
+@keyframes payment-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.payment-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#reservationCountdown.expired {
+    color: #ef4444;
+}

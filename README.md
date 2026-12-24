@@ -1,404 +1,507 @@
-# TAZKARA — Event Management & Ticketing Platform
 
-![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=csharp&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)
+# TAZKARA
 
-## 1. Présentation du projet
+### Secure Event Management & Electronic Ticketing Platform
 
-**TAZKARA** est une plateforme web de gestion événementielle et de billetterie électronique développée avec ASP.NET Core MVC, C# et PostgreSQL.
+![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge)
+![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-10.0-512BD4?style=for-the-badge)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-In_Development-blue?style=for-the-badge)
 
-Elle vise à centraliser la création, la publication et la gestion des événements, tout en permettant aux utilisateurs de réserver leurs billets en ligne et aux organisateurs de contrôler les accès aux événements.
+## Overview
 
-Ce projet est réalisé dans le cadre d'une formation en ingénierie informatique.
+TAZKARA is a secure web-based event management and electronic ticketing platform developed using C#, ASP.NET Core MVC, Entity Framework Core and PostgreSQL.
 
-## 2. Problématique
+The platform allows customers to discover events, reserve tickets, complete simulated payments and obtain electronic tickets with unique QR codes and downloadable PDF documents.
 
-La gestion traditionnelle des événements présente plusieurs difficultés :
+TAZKARA emphasizes cybersecurity, data integrity, secure authentication, transactional consistency and object-oriented software design.
 
-- Gestion manuelle des réservations.
-- Risques de fraude et de duplication des billets.
-- Difficultés de contrôle des accès.
-- Manque de visibilité sur les ventes.
-- Absence de centralisation des données.
-- Gestion complexe des différents intervenants.
+## Project Objectives
 
-TAZKARA propose une solution numérique centralisée, sécurisée et évolutive pour répondre à ces problématiques.
+- Digitize event discovery and ticket reservations.
+- Provide a secure electronic ticketing system.
+- Prevent duplicate payments and ticket overselling.
+- Protect customer accounts and personal information.
+- Implement role-based access control.
+- Maintain consistent financial and inventory records.
+- Provide a modern and responsive user experience.
 
-## 3. Objectifs
+## Technology Stack
 
-- Digitaliser la gestion des événements.
-- Simplifier le processus de réservation.
-- Automatiser la génération des billets électroniques.
-- Sécuriser l'authentification et les autorisations.
-- Faciliter le contrôle des billets.
-- Fournir des tableaux de bord adaptés aux différents utilisateurs.
-- Garantir l'intégrité des données.
-
-## 4. Fonctionnalités
-
-### Administrateur
-
-- Gestion des utilisateurs.
-- Gestion des rôles et des permissions.
-- Gestion des catégories.
-- Supervision des événements.
-- Consultation des statistiques globales.
-- Administration de la plateforme.
-
-### Organisateur
-
-- Création et modification des événements.
-- Gestion des types de billets.
-- Configuration des tarifs et des capacités.
-- Suivi des réservations et des ventes.
-- Affectation des agents.
-- Consultation des statistiques événementielles.
-
-### Agent
-
-- Consultation des événements assignés.
-- Vérification des billets électroniques.
-- Validation des QR codes.
-- Contrôle des accès.
-- Détection des billets déjà utilisés.
-
-### Client
-
-- Création d'un compte.
-- Authentification sécurisée.
-- Consultation des événements.
-- Recherche et filtrage.
-- Réservation de billets.
-- Consultation de l'historique des réservations.
-- Accès aux billets électroniques.
-- Réception des notifications.
-
-> Les fonctionnalités présentées constituent le périmètre fonctionnel cible du projet. Certaines sont encore en cours de développement.
-
-## 5. Technologies utilisées
-
-| Technologie | Utilisation |
+| Technology | Purpose |
 |---|---|
-| C# | Langage de programmation principal |
-| .NET 10 | Environnement d'exécution |
-| ASP.NET Core MVC | Framework web |
-| Entity Framework Core | Mapping objet-relationnel |
-| PostgreSQL | Base de données relationnelle |
-| Npgsql | Connexion à PostgreSQL |
-| ASP.NET Core Identity | Authentification et autorisation |
-| Razor | Génération des vues |
-| HTML5 | Structure des interfaces |
-| CSS3 | Design et personnalisation |
-| JavaScript | Interactivité |
-| Git | Gestion des versions |
-| GitHub | Collaboration et hébergement du code |
-| Visual Studio Code | Environnement de développement |
-| UML | Modélisation du système |
+| C# | Business logic and object-oriented programming |
+| .NET 10 | Application runtime |
+| ASP.NET Core MVC | Web application framework |
+| Razor | Dynamic server-rendered views |
+| Entity Framework Core | Object-relational mapping |
+| PostgreSQL | Relational database |
+| Npgsql | PostgreSQL database provider |
+| ASP.NET Core Identity | Authentication and authorization |
+| QRCoder | QR code generation |
+| QuestPDF | Electronic ticket PDF generation |
+| HTML5 | Page structure |
+| CSS3 | Responsive user interface |
+| JavaScript | Client-side interactions |
+| Bootstrap | Frontend components |
+| Git & GitHub | Version control |
+| Visual Studio Code | Development environment |
 
-## 6. Architecture du projet
+## User Roles
 
-TAZKARA repose sur le modèle architectural **MVC — Model, View, Controller**, avec une séparation des responsabilités.
+| Role | Responsibilities | Status |
+|---|---|---|
+| Client | Discover events, reserve tickets, pay and download tickets | Implemented |
+| Organizer | Create and manage events, ticket categories and sales | Planned |
+| Agent | Verify electronic tickets and control event access | Planned |
+| Admin | Manage users, roles and platform operations | Role configured; dashboard planned |
+
+## Implemented Features
+
+### Authentication and Authorization
+
+- User registration and login.
+- ASP.NET Core Identity integration.
+- Secure password hashing.
+- Password complexity requirements.
+- Account lockout protection.
+- Role-based authorization.
+- Secure authentication cookies.
+- Active account verification.
+
+### Event Discovery
+
+- Dynamic event catalogue.
+- Event categories.
+- Search functionality.
+- City and category filters.
+- Detailed event information.
+- Real-time ticket availability.
+- Standard and VIP ticket categories.
+- Responsive event cards.
+
+### Reservation Management
+
+- Multiple ticket categories per reservation.
+- Server-side price calculation.
+- Ticket quantity validation.
+- Automatic inventory reservation.
+- Fifteen-minute payment deadline.
+- Reservation expiration countdown.
+- Automatic expiration background service.
+- Automatic release of expired reserved inventory.
+
+### Simulated Payment System
+
+- Server-side payment processing.
+- Unique payment references.
+- Transactional payment confirmation.
+- Duplicate payment protection.
+- Reservation ownership verification.
+- Payment expiration verification.
+- Financial consistency checks.
+- Automatic ticket generation.
+
+All payments are simulated for educational purposes. No real banking transactions or credit card information are processed.
+
+### Electronic Ticketing
+
+- Individual electronic ticket generation.
+- Cryptographically secure ticket codes.
+- 256-bit random ticket identifiers.
+- Unique QR codes.
+- Ticket status management.
+- Secure QR code access.
+- Downloadable PDF tickets.
+- Reservation and event information on each ticket.
+
+### Client Dashboard
+
+- Personalized client workspace.
+- Reservation history.
+- Electronic ticket history.
+- Total expenditure statistics.
+- Reservation status indicators.
+- Ticket status indicators.
+- Reservation and ticket filters.
+- QR code visualization.
+- PDF ticket downloads.
+- Resume pending payments.
+
+## Software Architecture
+
+TAZKARA follows the Model-View-Controller architecture with a dedicated service layer.
 
 ```text
-Utilisateur
-     |
-     v
-Views / Razor
-     |
-     v
-Controllers
-     |
-     v
-Services / Business Logic
-     |
-     v
+Client Browser
+      |
+      v
+ASP.NET Core MVC Controllers
+      |
+      v
+Business Services
+      |
+      v
 Entity Framework Core
-     |
-     v
-PostgreSQL
+      |
+      v
+PostgreSQL Database
 ```
 
-### Model
+### Architecture Responsibilities
 
-Représente les entités métier, les données et leurs relations.
+- Models: domain entities and business rules.
+- Views: Razor-based user interfaces.
+- Controllers: HTTP requests and application workflows.
+- ViewModels: structured presentation data.
+- Services: reservation, payment and ticketing operations.
+- Data: database context and initialization.
+- PostgreSQL: persistent storage and data integrity.
 
-### View
-
-Assure la présentation des données et l'interaction avec les utilisateurs.
-
-### Controller
-
-Traite les requêtes HTTP et coordonne les opérations entre les différentes couches.
-
-### Services
-
-Regroupe progressivement la logique métier afin de faciliter la maintenance et la réutilisation du code.
-
-### Data
-
-Assure la communication avec PostgreSQL, la configuration des entités et la gestion des migrations.
-
-## 7. Structure du projet
+## Project Structure
 
 ```text
 Tazkara/
-├── Areas/
-├── Controllers/
-├── Data/
-│   ├── Migrations/
-│   ├── ApplicationDbContext.cs
-│   └── IdentitySeeder.cs
-├── Models/
-├── Services/
-├── ViewModels/
-├── Views/
-├── wwwroot/
-├── Properties/
-├── .gitignore
-├── appsettings.json
-├── Program.cs
-├── Tazkara.csproj
-└── README.md
+|
+|-- Controllers/
+|   |-- AccountController.cs
+|   |-- HomeController.cs
+|   |-- EventsController.cs
+|   |-- ReservationsController.cs
+|   |-- PaymentsController.cs
+|   |-- TicketsController.cs
+|   `-- ClientController.cs
+|
+|-- Data/
+|   |-- ApplicationDbContext.cs
+|   |-- IdentitySeeder.cs
+|   `-- DemoDataSeeder.cs
+|
+|-- Models/
+|   |-- ApplicationUser.cs
+|   |-- Category.cs
+|   |-- Event.cs
+|   |-- TicketType.cs
+|   |-- Reservation.cs
+|   |-- ReservationLine.cs
+|   |-- Payment.cs
+|   |-- Ticket.cs
+|   |-- TicketValidation.cs
+|   |-- AgentAssignment.cs
+|   |-- Notification.cs
+|   `-- Enums/
+|
+|-- Services/
+|   |-- ReservationService.cs
+|   |-- ReservationExpirationService.cs
+|   |-- ReservationExpirationWorker.cs
+|   |-- PaymentService.cs
+|   |-- QrCodeService.cs
+|   `-- TicketPdfService.cs
+|
+|-- ViewModels/
+|-- Views/
+|   |-- Account/
+|   |-- Home/
+|   |-- Events/
+|   |-- Reservations/
+|   |-- Payments/
+|   |-- Client/
+|   `-- Shared/
+|
+|-- Migrations/
+|-- wwwroot/
+|   |-- css/
+|   `-- js/
+|
+|-- Program.cs
+|-- Tazkara.csproj
+`-- README.md
 ```
 
-## 8. Base de données
+## Database Design
 
-TAZKARA utilise PostgreSQL comme système de gestion de base de données relationnelle.
+The PostgreSQL database contains the following business entities:
 
-Le modèle de données cible comprend notamment :
-
-- Utilisateurs
-- Rôles
-- Catégories
-- Événements
-- Types de billets
-- Réservations
-- Lignes de réservation
-- Paiements
-- Billets
-- Validations des billets
-- Affectations des agents
-- Notifications
-
-Entity Framework Core permet de gérer les relations, les contraintes et les migrations de la base de données.
-
-## 9. Sécurité
-
-La sécurité constitue un élément central du projet.
-
-### Authentification
-
-- ASP.NET Core Identity.
-- Hachage sécurisé des mots de passe.
-- Adresse email unique.
-- Gestion des sessions d'authentification.
-
-### Politique des mots de passe
-
-Les mots de passe doivent contenir :
-
-- Au minimum 12 caractères.
-- Une lettre majuscule.
-- Une lettre minuscule.
-- Un chiffre.
-- Un caractère spécial.
-
-### Protection des comptes
-
-- Verrouillage après cinq tentatives de connexion échouées.
-- Durée de verrouillage de 15 minutes.
-- Cookies HttpOnly.
-- Cookies sécurisés via HTTPS.
-- Politique SameSite.
-- Expiration des cookies d'authentification après 60 minutes d'inactivité selon leur renouvellement.
-
-### Contrôle des accès
-
-Le système utilise le **RBAC — Role-Based Access Control**.
-
-| Rôle | Responsabilité |
+| Entity | Description |
 |---|---|
-| Admin | Administration de la plateforme |
-| Organizer | Gestion des événements |
-| Agent | Contrôle des billets |
-| Client | Consultation et réservation |
+| ApplicationUser | User accounts |
+| Category | Event classification |
+| Event | Event information |
+| TicketType | Ticket categories, prices and inventory |
+| Reservation | Customer reservations |
+| ReservationLine | Reserved ticket quantities |
+| Payment | Simulated payment transactions |
+| Ticket | Individual electronic tickets |
+| TicketValidation | Ticket verification records |
+| AgentAssignment | Agent-to-event assignments |
+| Notification | User notifications |
 
-### Protection des informations sensibles
+ASP.NET Core Identity tables manage users, roles, claims and authentication-related data.
 
-- Aucun mot de passe administrateur codé en dur dans les fichiers de configuration partagés.
-- Identifiants de connexion chargés depuis la configuration locale.
-- Exclusion des fichiers sensibles via `.gitignore`.
-- Création de l'administrateur initial limitée à l'environnement de développement.
+## Business Workflow
 
-## 10. Installation et configuration
+```mermaid
+flowchart TD
+    A[Discover Events] --> B[Select Event]
+    B --> C[Select Tickets]
+    C --> D[Create Reservation]
+    D --> E[Reserve Inventory]
+    E --> F{Payment Completed?}
+    F -->|Yes| G[Confirm Payment]
+    G --> H[Update Sold Inventory]
+    H --> I[Generate Electronic Tickets]
+    I --> J[Generate QR Codes]
+    J --> K[Download PDF Tickets]
+    F -->|Deadline Exceeded| L[Expire Reservation]
+    L --> M[Release Reserved Inventory]
+```
 
-### Prérequis
+## Reservation Lifecycle
 
-- .NET SDK 10.0 ou compatible.
+```mermaid
+stateDiagram-v2
+    [*] --> Pending
+    Pending --> Confirmed : Successful payment
+    Pending --> Expired : Payment deadline exceeded
+    Pending --> Cancelled : Cancellation
+    Confirmed --> [*]
+    Expired --> [*]
+    Cancelled --> [*]
+```
+
+## Cybersecurity
+
+Security is a central component of TAZKARA.
+
+### Authentication Security
+
+- Secure password hashing through ASP.NET Core Identity.
+- Password complexity enforcement.
+- Account lockout after repeated failed login attempts.
+- Role-based access control.
+- Secure session cookies.
+- HTTPS support.
+
+### Application Security
+
+- Anti-CSRF token validation.
+- Server-side input validation.
+- Protection against insecure direct object references.
+- Resource ownership verification.
+- Restricted access to electronic tickets.
+- Secure QR code generation.
+- Parameterized database access through Entity Framework Core.
+- Server-side financial calculations.
+
+### Transaction Security
+
+- Serializable database transactions.
+- Atomic payment and ticket generation.
+- Duplicate payment protection.
+- Concurrent transaction conflict handling.
+- Automatic transaction rollback.
+- Inventory consistency validation.
+
+### Data Protection
+
+- HttpOnly authentication cookies.
+- Secure cookie configuration.
+- SameSite cookie protection.
+- Restricted access to customer records.
+- Sensitive configuration stored outside source code.
+
+## Testing and Validation
+
+The following scenarios have been tested during development:
+
+| Test | Result |
+|---|---|
+| Application compilation | Passed |
+| User authentication | Passed |
+| Event discovery | Passed |
+| Reservation creation | Passed |
+| Automatic reservation expiration | Passed |
+| Simulated payment processing | Passed |
+| Duplicate payment detection | Passed |
+| Concurrent duplicate payment scenario | Passed |
+| Financial consistency | Passed |
+| Inventory consistency | Passed |
+| Electronic ticket generation | Passed |
+| QR code uniqueness checks | Passed |
+| PDF ticket generation | Passed |
+| Customer resource isolation | Passed |
+| Unauthorized payment scenario | Passed |
+| CSRF protection | Passed |
+| Expired payment rejection | Passed |
+| Secure cookie inspection | Passed |
+
+These results represent development-stage functional, database and security checks, not an independent security audit.
+
+Additional concurrency, authorization and deployment security tests remain planned.
+
+## Installation
+
+### Prerequisites
+
+- .NET 10 SDK or a compatible SDK.
+- ASP.NET Core 10 runtime.
 - PostgreSQL.
 - Git.
-- Visual Studio Code.
-- Outils Entity Framework Core.
+- Visual Studio Code or another compatible IDE.
 
-### Cloner le dépôt
+### Clone the Repository
 
 ```bash
-git clone <URL_DU_DEPOT_GITHUB>
+git clone <repository-url>
 cd Tazkara
 ```
 
-### Restaurer les dépendances
+### Restore Dependencies
 
 ```bash
 dotnet restore
 ```
 
-### Configurer les secrets locaux
+### Configure PostgreSQL
 
-Initialiser les User Secrets si nécessaire :
+Create a PostgreSQL database named:
+
+```text
+tazkara_db
+```
+
+Configure the connection string using .NET User Secrets:
 
 ```bash
 dotnet user-secrets init
 ```
 
-Configurer la connexion PostgreSQL :
-
 ```bash
 dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Host=localhost;Port=5432;Database=tazkara_db;Username=YOUR_USERNAME;Password=YOUR_PASSWORD"
 ```
 
-Configurer le compte administrateur de développement :
+Configure development administrator credentials:
 
 ```bash
-dotnet user-secrets set "BootstrapAdmin:Email" "admin@example.com"
+dotnet user-secrets set "BootstrapAdmin:Email" "YOUR_ADMIN_EMAIL"
+dotnet user-secrets set "BootstrapAdmin:Password" "YOUR_SECURE_PASSWORD"
 ```
 
-```bash
-dotnet user-secrets set "BootstrapAdmin:Password" "YOUR_STRONG_PASSWORD"
-```
+Never commit real credentials or database passwords.
 
-Remplacer les valeurs d'exemple par les identifiants locaux appropriés.
+### Apply Database Migrations
 
-Ne jamais publier les véritables identifiants sur GitHub.
-
-### Configurer Entity Framework Core
-
-Si l'outil EF Core n'est pas installé :
+Install the EF Core CLI if necessary:
 
 ```bash
 dotnet tool install --global dotnet-ef --version "10.*"
 ```
 
-### Appliquer les migrations
+Apply migrations:
 
 ```bash
 dotnet ef database update
 ```
 
-### Compiler le projet
+### Configure HTTPS
+
+```bash
+dotnet dev-certs https --trust
+```
+
+### Build and Run
 
 ```bash
 dotnet build
-```
-
-### Lancer l'application
-
-```bash
 dotnet run
 ```
 
-Ouvrir l'adresse localhost affichée dans le terminal.
+Development URLs:
 
-## 11. Collaboration avec GitHub
-
-Afin de faciliter le travail en équipe, chaque membre doit travailler sur une branche dédiée.
-
-### Créer une branche
-
-```bash
-git switch -c feature/nom-fonctionnalite
+```text
+https://localhost:7109
+http://localhost:5140
 ```
 
-### Enregistrer les modifications
+Actual ports may depend on the local launch configuration. HTTPS is recommended.
 
-```bash
-git add .
-git commit -m "feat: description de la fonctionnalite"
-```
+## User Interface
 
-### Publier la branche
+TAZKARA features a modern dark interface designed around:
 
-```bash
-git push -u origin feature/nom-fonctionnalite
-```
+- Black and midnight-blue backgrounds.
+- Electric-blue accents.
+- Responsive layouts.
+- Interactive event cards.
+- Professional authentication pages.
+- Electronic ticket cards.
+- Personalized customer dashboards.
+- Accessible navigation and status indicators.
 
-Une Pull Request doit ensuite être créée afin de vérifier les modifications avant leur intégration dans la branche principale.
+## Development Roadmap
 
-### Convention des commits
+### Completed
 
-| Préfixe | Signification |
-|---|---|
-| feat | Nouvelle fonctionnalité |
-| fix | Correction d'un bug |
-| docs | Documentation |
-| style | Modification visuelle |
-| refactor | Restructuration du code |
-| test | Ajout ou modification de tests |
-| chore | Maintenance du projet |
-| security | Amélioration de la sécurité |
+- [x] Project initialization
+- [x] PostgreSQL database architecture
+- [x] Authentication and authorization
+- [x] Domain models and business rules
+- [x] Dynamic event catalogue
+- [x] Event details
+- [x] Reservation management
+- [x] Automatic reservation expiration
+- [x] Simulated payments
+- [x] Electronic ticket generation
+- [x] QR code generation
+- [x] PDF ticket downloads
+- [x] Client dashboard
+- [x] Initial payment security tests
 
-## 12. Roadmap
+### Upcoming
 
-- [x] Analyse des besoins
-- [x] Initialisation du projet ASP.NET Core MVC
-- [x] Configuration de PostgreSQL
-- [x] Configuration d'Entity Framework Core
-- [x] Création des migrations initiales
-- [x] Configuration d'ASP.NET Core Identity
-- [x] Définition des rôles
-- [x] Configuration des politiques de sécurité
-- [x] Compilation initiale
-- [ ] Finalisation des interfaces utilisateur
-- [ ] Gestion complète des événements
-- [ ] Gestion des catégories
-- [ ] Système de réservation
-- [ ] Gestion des paiements
-- [ ] Génération des billets électroniques
-- [ ] Génération des QR codes
-- [ ] Validation des billets
-- [ ] Système de notifications
-- [ ] Tableaux de bord
-- [ ] Tests fonctionnels
-- [ ] Tests de sécurité
-- [ ] Documentation finale
-- [ ] Déploiement
+- [ ] Organizer dashboard
+- [ ] Event creation and modification
+- [ ] Ticket category management
+- [ ] Event publication and cancellation
+- [ ] Organizer sales analytics
+- [ ] Agent assignment
+- [ ] Agent dashboard
+- [ ] QR code scanning and ticket validation
+- [ ] Duplicate ticket usage prevention
+- [ ] Administration dashboard
+- [ ] Notification workflows
+- [ ] Cancellation and refund workflows
+- [ ] Additional security and concurrency testing
+- [ ] Production deployment
 
-## 13. Perspectives d'amélioration
+## Academic Context
 
-- Authentification multifacteur (MFA).
-- Intégration d'une passerelle de paiement.
-- Notifications par email.
-- Export des rapports en PDF.
-- API REST.
-- Application mobile.
-- Journalisation des opérations sensibles.
-- Intégration continue avec GitHub Actions.
-- Conteneurisation avec Docker.
+TAZKARA is an academic software engineering project developed to demonstrate practical knowledge of:
 
-## 14. Équipe de développement
+- Object-oriented programming.
+- C# application development.
+- ASP.NET Core MVC.
+- Relational database design.
+- UML and software architecture.
+- Transaction management.
+- Web application cybersecurity.
+- Full-stack development.
 
-Projet réalisé par une équipe d'étudiants en ingénierie informatique.
+## Author
 
-Les contributions sont organisées autour du développement backend, du frontend, de la base de données, de la sécurité et des tests.
+**Hiba Sabri**
 
-## 15. Statut du projet
+Third-Year IT Engineering Student
 
-**En cours de développement — In Development**
+Interests: Software Engineering, Cybersecurity and Secure Application Development.
 
-Projet académique réalisé durant l'année universitaire 2026–2027.
+## Project Status
+
+Actively under development.
+
+The customer reservation, simulated payment and electronic ticketing modules are implemented. Organizer, agent and administration interfaces are part of the upcoming development phases.
 
 ---
 
-**TAZKARA — Simplifying events. Securing experiences.**
+**TAZKARA — Your next experience starts here.**

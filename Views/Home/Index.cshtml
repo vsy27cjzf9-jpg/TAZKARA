@@ -1,8 +1,541 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿
+@model Tazkara.ViewModels.HomeViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Accueil";
+
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+
+    string CategoryIcon(string name) => name switch
+    {
+        "Concert" => "bi-music-note-beamed",
+        "Sport" => "bi-trophy",
+        "Festival" => "bi-stars",
+        "Conférence" => "bi-mic",
+        "Théâtre" => "bi-camera-reels",
+        "Exposition" => "bi-palette",
+        _ => "bi-calendar-event"
+    };
+
+    string CategoryStyle(string name) => name switch
+    {
+        "Concert" => "music-icon",
+        "Sport" => "sport-icon",
+        "Festival" => "festival-icon",
+        "Conférence" => "conference-icon",
+        "Théâtre" => "theatre-icon",
+        "Exposition" => "art-icon",
+        _ => "conference-icon"
+    };
+
+    string SafeImageUrl(string? url)
+    {
+        if (Uri.TryCreate(url, UriKind.Absolute, out var uri)
+            && uri.Scheme == Uri.UriSchemeHttps
+            && uri.Host == "images.unsplash.com")
+        {
+            return uri.AbsoluteUri;
+        }
+
+        return "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&q=85";
+    }
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/home.css"
+          asp-append-version="true" />
+}
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            <i class="bi bi-lightning-charge-fill"></i>
+            VIVEZ L'EXCEPTIONNEL
+        </span>
+
+        <h1>
+            Les meilleurs moments
+            <br />
+            <span>commencent ici.</span>
+        </h1>
+
+        <p>
+            Découvrez les événements qui vous passionnent.
+            Réservez vos billets et vivez des expériences
+            inoubliables.
+        </p>
+
+        <div class="hero-actions">
+
+            <a href="#events" class="btn-primary-custom">
+                Explorer les événements
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+            <a href="#categories" class="btn-outline-custom">
+                Découvrir les catégories
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DYNAMIC SEARCH -->
+
+<div class="home-container">
+
+    <form asp-controller="Home"
+          asp-action="Index"
+          asp-fragment="events"
+          method="get"
+          class="event-search">
+
+        <div class="search-field">
+
+            <i class="bi bi-search"></i>
+
+            <div>
+                <label for="searchName">Événement</label>
+
+                <input type="text"
+                       id="searchName"
+                       name="search"
+                       value="@Model.Search"
+                       maxlength="200"
+                       placeholder="Que recherchez-vous ?" />
+            </div>
+
+        </div>
+
+        <div class="search-field">
+
+            <i class="bi bi-geo-alt"></i>
+
+            <div>
+
+                <label for="searchCity">Localisation</label>
+
+                <select id="searchCity" name="city">
+
+                    <option value="">Toutes les villes</option>
+
+                    @foreach (var city in Model.Cities)
+                    {
+                        <option value="@city"
+                                selected="@(Model.City == city)">
+                            @city
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="search-field">
+
+            <i class="bi bi-grid"></i>
+
+            <div>
+
+                <label for="searchCategory">Catégorie</label>
+
+                <select id="searchCategory" name="categoryId">
+
+                    <option value="">
+                        Toutes les catégories
+                    </option>
+
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id"
+                                selected="@(Model.CategoryId == category.Id)">
+                            @category.Name
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-primary-custom">
+            <i class="bi bi-search"></i>
+            Rechercher
+        </button>
+
+    </form>
+
 </div>
+
+<!-- DYNAMIC CATEGORIES -->
+
+<section class="home-section home-container" id="categories">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">EXPLOREZ</span>
+            <h2>Choisissez votre expérience</h2>
+            <p>Des événements pour toutes vos passions.</p>
+        </div>
+
+    </div>
+
+    <div class="category-grid">
+
+        @foreach (var category in Model.Categories)
+        {
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-route-categoryId="@category.Id"
+               asp-fragment="events"
+               class="category-card @(Model.CategoryId == category.Id ? "active" : "")">
+
+                <div class="category-icon @CategoryStyle(category.Name)">
+                    <i class="bi @CategoryIcon(category.Name)"></i>
+                </div>
+
+                <h3>@category.Name</h3>
+
+                <span class="category-count">
+                    @category.EventCount événement(s)
+                </span>
+
+            </a>
+        }
+
+    </div>
+
+</section>
+
+<!-- DYNAMIC EVENTS -->
+
+<section class="home-section home-container" id="events">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">À NE PAS MANQUER</span>
+
+            <h2>Événements à venir</h2>
+
+            <p>
+                @Model.Events.Count événement(s) affiché(s).
+            </p>
+
+        </div>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-fragment="events"
+           class="section-link">
+
+            Tous les événements
+            <i class="bi bi-arrow-right"></i>
+
+        </a>
+
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.Search)
+        || !string.IsNullOrWhiteSpace(Model.City)
+        || Model.CategoryId.HasValue)
+    {
+        <div class="active-filters">
+
+            <i class="bi bi-funnel"></i>
+
+            <span>Filtres actifs</span>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Search))
+            {
+                <span class="filter-tag">@Model.Search</span>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(Model.City))
+            {
+                <span class="filter-tag">@Model.City</span>
+            }
+
+            @if (Model.CategoryId.HasValue)
+            {
+                var selectedCategory = Model.Categories
+                    .FirstOrDefault(c => c.Id == Model.CategoryId);
+
+                if (selectedCategory != null)
+                {
+                    <span class="filter-tag">
+                        @selectedCategory.Name
+                    </span>
+                }
+            }
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="events"
+               class="clear-filters">
+
+                <i class="bi bi-x-circle"></i>
+                Réinitialiser
+
+            </a>
+
+        </div>
+    }
+
+    @if (Model.Events.Count == 0)
+    {
+        <div class="no-results">
+
+            <i class="bi bi-search"></i>
+
+            <h3>Aucun événement trouvé</h3>
+
+            <p>
+                Essayez de modifier vos critères de recherche.
+            </p>
+
+            <a asp-controller="Home"
+               asp-action="Index"
+               asp-fragment="events"
+               class="btn-primary-custom">
+
+                Voir tous les événements
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <div class="events-grid">
+
+            @foreach (var item in Model.Events)
+            {
+                <article class="event-card">
+
+                    <div class="event-image">
+
+                        <img src="@SafeImageUrl(item.ImageUrl)"
+                             alt="@item.Title"
+                             class="event-cover"
+                             loading="lazy" />
+
+                        <span class="event-badge">
+                            @item.CategoryName
+                        </span>
+
+                        <div class="event-date">
+
+                            <strong>
+                                @item.StartDate.ToString("dd")
+                            </strong>
+
+                            <span>
+                                @item.StartDate.ToString("MMM", culture).ToUpperInvariant()
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="event-body">
+
+                        <h3>@item.Title</h3>
+
+                        <p>
+                            <i class="bi bi-calendar3"></i>
+                            @item.StartDate.ToString("dd MMMM yyyy", culture)
+                        </p>
+
+                        <p>
+                            <i class="bi bi-geo-alt"></i>
+                            @item.City, Maroc
+                        </p>
+
+                        <p>
+                            <i class="bi bi-building"></i>
+                            @item.Location
+                        </p>
+
+                        @if (item.IsSoldOut)
+                        {
+                            <span class="availability sold-out">
+                                <i class="bi bi-x-circle"></i>
+                                Aucun billet disponible
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="availability available">
+                                <i class="bi bi-check-circle"></i>
+                                @item.AvailableTickets billets disponibles
+                            </span>
+                        }
+
+                        <div class="event-bottom">
+
+                            <div class="event-price">
+
+                                @if (item.MinimumPrice.HasValue)
+                                {
+                                    <small>À partir de</small>
+
+                                    <strong>
+                                        @item.MinimumPrice.Value.ToString("0.##", culture) DH
+                                    </strong>
+                                }
+                                else
+                                {
+                                    <small>Tarif indisponible</small>
+                                }
+
+                            </div>
+
+                            <a asp-controller="Events"
+                                    asp-action="Details"
+                                    asp-route-id="@item.Id"
+                                    class="event-button">
+
+                                        Découvrir
+                                        <i class="bi bi-arrow-right"></i>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+            }
+
+        </div>
+    }
+
+</section>
+
+<!-- ABOUT TAZKARA -->
+
+<section class="home-section home-container" id="about">
+
+    <div class="section-heading centered">
+
+        <div>
+            <span class="section-label">NOTRE PLATEFORME</span>
+            <h2>Pourquoi TAZKARA ?</h2>
+            <p>Une nouvelle façon de vivre vos événements.</p>
+        </div>
+
+    </div>
+
+    <div class="advantages-grid">
+
+        <div class="advantage-card">
+
+            <i class="bi bi-shield-check"></i>
+
+            <h3>Sécurité</h3>
+
+            <p>
+                Une plateforme conçue pour protéger
+                vos informations personnelles.
+            </p>
+
+        </div>
+
+        <div class="advantage-card">
+
+            <i class="bi bi-ticket-perforated"></i>
+
+            <h3>Billetterie digitale</h3>
+
+            <p>
+                Retrouvez vos futurs billets électroniques
+                directement depuis votre compte.
+            </p>
+
+        </div>
+
+        <div class="advantage-card">
+
+            <i class="bi bi-lightning-charge"></i>
+
+            <h3>Rapidité</h3>
+
+            <p>
+                Découvrez facilement les événements
+                qui correspondent à vos envies.
+            </p>
+
+        </div>
+
+        <div class="advantage-card">
+
+            <i class="bi bi-phone"></i>
+
+            <h3>Accessibilité</h3>
+
+            <p>
+                Une expérience adaptée aux ordinateurs,
+                tablettes et smartphones.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CALL TO ACTION -->
+
+<section class="home-container">
+
+    <div class="cta-section">
+
+        <span class="section-label">
+            PRÊT POUR L'AVENTURE ?
+        </span>
+
+        <h2>Votre prochaine expérience vous attend.</h2>
+
+        <p>
+            Découvrez de nouveaux événements avec TAZKARA.
+        </p>
+
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="#events" class="btn-primary-custom">
+
+                Explorer les événements
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+        }
+        else
+        {
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="btn-primary-custom">
+
+                Créer un compte
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+        }
+
+    </div>
+
+</section>
+

@@ -1,0 +1,222 @@
+
+
+
+@using Tazkara.Models.Enums
+
+@model Tazkara.Models.Payment
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Paiement réussi";
+
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+
+    var reservation = Model.Reservation;
+
+    var tickets = reservation.Lines
+        .SelectMany(line => line.Tickets)
+        .ToList();
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/payment-success.css"
+          asp-append-version="true" />
+}
+
+<section class="success-container">
+
+    <div class="success-header">
+
+        <div class="success-icon">
+            <i class="bi bi-check-lg"></i>
+        </div>
+
+        <span class="success-label">
+            RÉSERVATION CONFIRMÉE
+        </span>
+
+        <h1>Paiement réussi !</h1>
+
+        <p>
+            Votre réservation est confirmée.
+            Vos billets électroniques sont disponibles.
+        </p>
+
+    </div>
+
+    <div class="success-summary">
+
+        <div class="summary-item">
+            <span>Événement</span>
+            <strong>@reservation.Event.Title</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Montant payé (simulé)</span>
+            <strong class="paid-amount">
+                @Model.Amount.ToString("N2", culture) DH
+            </strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Référence du paiement</span>
+            <strong>@Model.Reference</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Nombre de billets</span>
+            <strong>@tickets.Count</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Mode de paiement</span>
+            <strong>Simulation</strong>
+        </div>
+
+        <div class="summary-item">
+            <span>Statut</span>
+            <strong class="payment-status">
+                <i class="bi bi-check-circle"></i>
+                Confirmé
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="tickets-heading">
+        <h2>
+            <i class="bi bi-ticket-perforated"></i>
+            Vos billets électroniques
+        </h2>
+
+        <p>Retrouvez les billets associés à votre réservation.</p>
+    </div>
+
+    <div class="electronic-tickets">
+
+        @foreach (var line in reservation.Lines)
+        {
+            @foreach (var ticket in line.Tickets)
+            {
+                <article class="electronic-ticket">
+
+                    <div class="ticket-header">
+                        <span class="ticket-brand">
+                            TAZ<span>KARA</span>
+                        </span>
+
+                        <span class="ticket-status">
+                            @ticket.Status
+                        </span>
+                    </div>
+
+                    <div class="ticket-body">
+
+                        <span class="ticket-type">
+                            @line.TicketType.Name
+                        </span>
+
+                        <h3>@reservation.Event.Title</h3>
+
+                        <p>
+                            <i class="bi bi-calendar-event"></i>
+                            @reservation.Event.StartDate
+                                .ToString("dd MMMM yyyy", culture)
+                        </p>
+
+                        <p>
+                            <i class="bi bi-geo-alt"></i>
+                            @reservation.Event.Location,
+                            @reservation.Event.City
+                        </p>
+
+                        <p>
+                            <i class="bi bi-clock"></i>
+                            @reservation.Event.StartDate
+                                .ToString("HH:mm")
+                        </p>
+
+                    </div>
+
+                    <div class="ticket-separator"></div>
+
+                    <div class="ticket-footer">
+
+                        <span>Identifiant du billet</span>
+
+                        <code>
+                            @ticket.Id.ToString("N").ToUpperInvariant()
+                        </code>
+
+                        
+@if (ticket.Status == TicketStatus.Valid)
+{
+    <div class="ticket-qr-container">
+
+        <div class="ticket-qr-image">
+            <img src="@Url.Action("QrCode", "Tickets",
+                      new { id = ticket.Id })"
+                 alt="QR Code du billet"
+                 width="180"
+                 height="180"
+                 loading="lazy" />
+        </div>
+
+        <span class="qr-instruction">
+            Présentez ce QR Code à l'entrée.
+        </span>
+
+        <span class="qr-security">
+            <i class="bi bi-shield-check"></i>
+            Billet individuel et confidentiel
+        </span>
+
+        <a asp-controller="Tickets"
+   asp-action="DownloadPdf"
+   asp-route-id="@ticket.Id"
+   class="ticket-download-button">
+
+    <i class="bi bi-file-earmark-pdf"></i>
+    Télécharger mon billet PDF
+
+</a>
+
+    </div>
+}
+else
+{
+    <div class="ticket-unavailable">
+        <i class="bi bi-exclamation-circle"></i>
+        Ce billet n'est plus utilisable.
+    </div>
+}
+
+
+                    </div>
+
+                </article>
+            }
+        }
+
+    </div>
+
+    <div class="success-notice">
+        <i class="bi bi-info-circle"></i>
+        Ce paiement est simulé.
+        Aucun montant réel n'a été débité.
+    </div>
+
+    <div class="success-actions">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="home-button">
+
+            <i class="bi bi-arrow-left"></i>
+            Retour à l'accueil
+
+        </a>
+    </div>
+
+</section>
+

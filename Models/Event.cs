@@ -49,5 +49,42 @@ namespace Tazkara.Models
         public Guid OrganizerId { get; set; }
 
         public ApplicationUser Organizer { get; set; } = null!;
+
+        public void Publish()
+{
+    if (Status != EventStatus.Draft)
+    {
+        throw new InvalidOperationException(
+            "Only draft events can be published.");
     }
+
+    if (StartDate <= DateTimeOffset.UtcNow)
+    {
+        throw new InvalidOperationException(
+            "The event must start in the future.");
+    }
+
+    if (EndDate <= StartDate)
+    {
+        throw new InvalidOperationException(
+            "The end date must be after the start date.");
+    }
+
+    if (Capacity <= 0)
+    {
+        throw new InvalidOperationException(
+            "The event capacity must be positive.");
+    }
+
+    if (CancellationDeadline > StartDate)
+    {
+        throw new InvalidOperationException(
+            "Invalid cancellation deadline.");
+    }
+
+    Status = EventStatus.Published;
+}
+    }
+
+    
 }

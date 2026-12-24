@@ -1,3 +1,4 @@
+
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.EntityFrameworkCore;
@@ -28,5 +29,60 @@ namespace Tazkara.Models
         public Guid EventId { get; set; }
 
         public Event Event { get; set; } = null!;
+
+        // Reserve tickets temporarily
+        public void Reserve(int quantity)
+        {
+            if (quantity <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(quantity));
+            }
+
+            if (quantity > AvailableQuantity)
+            {
+                throw new InvalidOperationException(
+                    "Stock de billets insuffisant.");
+            }
+
+            ReservedQuantity += quantity;
+        }
+
+        // Release reserved tickets
+        public void Release(int quantity)
+        {
+            if (quantity <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(quantity));
+            }
+
+            if (quantity > ReservedQuantity)
+            {
+                throw new InvalidOperationException(
+                    "Quantité réservée insuffisante.");
+            }
+
+            ReservedQuantity -= quantity;
+        }
+
+        // Convert reserved tickets into sold tickets
+        public void ConfirmSale(int quantity)
+        {
+            if (quantity <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(quantity));
+            }
+
+            if (quantity > ReservedQuantity)
+            {
+                throw new InvalidOperationException(
+                    "Quantité réservée insuffisante.");
+            }
+
+            ReservedQuantity -= quantity;
+            SoldQuantity += quantity;
+        }
     }
 }

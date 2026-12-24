@@ -1,0 +1,485 @@
+
+@model Tazkara.ViewModels.EventDetailsViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = Model.Title;
+
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+
+    var imageUrl =
+        "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600&q=85";
+
+    if (Uri.TryCreate(Model.ImageUrl, UriKind.Absolute, out var uri)
+        && uri.Scheme == Uri.UriSchemeHttps
+        && uri.Host == "images.unsplash.com")
+    {
+        imageUrl = uri.AbsoluteUri;
+    }
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/event-details.css"
+          asp-append-version="true" />
+}
+
+<div class="details-container">
+
+    <!-- BREADCRUMB -->
+
+    <nav class="details-breadcrumb">
+
+        <a asp-controller="Home" asp-action="Index">
+            <i class="bi bi-house"></i>
+            Accueil
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           asp-fragment="events">
+            Événements
+        </a>
+
+        <i class="bi bi-chevron-right"></i>
+
+        <span>@Model.Title</span>
+
+    </nav>
+
+    <!-- EVENT BANNER -->
+
+    <section class="details-hero">
+
+        <img src="@imageUrl"
+             alt="@Model.Title"
+             class="details-cover" />
+
+        <div class="details-overlay"></div>
+
+        <div class="details-hero-content">
+
+            <span class="details-category">
+                @Model.CategoryName
+            </span>
+
+            <h1>@Model.Title</h1>
+
+            <div class="details-meta">
+
+                <span>
+                    <i class="bi bi-calendar3"></i>
+                    @Model.StartDate.ToString("dd MMMM yyyy", culture)
+                </span>
+
+                <span>
+                    <i class="bi bi-geo-alt"></i>
+                    @Model.City, Maroc
+                </span>
+
+                <span>
+                    <i class="bi bi-clock"></i>
+                    @Model.StartDate.ToString("HH:mm") UTC
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- MAIN CONTENT -->
+
+    <div class="details-grid">
+
+        <main class="details-main">
+
+            <!-- DESCRIPTION -->
+
+            <section class="details-panel">
+
+                <span class="details-label">
+                    L'EXPÉRIENCE
+                </span>
+
+                <h2>À propos de l'événement</h2>
+
+                <p class="event-description">
+                    @Model.Description
+                </p>
+
+            </section>
+
+            <!-- EVENT INFORMATION -->
+
+            <section class="details-panel">
+
+                <h2>Informations pratiques</h2>
+
+                <div class="information-grid">
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+
+                        <div>
+                            <small>Date de début</small>
+
+                            <strong>
+                                @Model.StartDate.ToString("dd MMMM yyyy", culture)
+                            </strong>
+
+                            <span>
+                                @Model.StartDate.ToString("HH:mm") UTC
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+                            <i class="bi bi-clock-history"></i>
+                        </div>
+
+                        <div>
+                            <small>Date de fin</small>
+
+                            <strong>
+                                @Model.EndDate.ToString("dd MMMM yyyy", culture)
+                            </strong>
+
+                            <span>
+                                @Model.EndDate.ToString("HH:mm") UTC
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+                            <i class="bi bi-geo-alt"></i>
+                        </div>
+
+                        <div>
+                            <small>Lieu</small>
+                            <strong>@Model.Location</strong>
+                            <span>@Model.City, Maroc</span>
+                        </div>
+
+                    </div>
+
+                    <div class="information-item">
+
+                        <div class="information-icon">
+                            <i class="bi bi-people"></i>
+                        </div>
+
+                        <div>
+                            <small>Capacité totale</small>
+
+                            <strong>
+                                @Model.Capacity.ToString("N0", culture)
+                                personnes
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ORGANIZER -->
+
+            <section class="details-panel">
+
+                <h2>Organisateur</h2>
+
+                <div class="organizer-profile">
+
+                    <div class="organizer-avatar">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div>
+                        <h3>@Model.OrganizerName</h3>
+                        <p>Organisateur de l'événement</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CANCELLATION POLICY -->
+
+            <section class="details-panel">
+
+                <h2>Conditions d'annulation</h2>
+
+                <div class="cancellation-info">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <div>
+
+                        <p>
+                            Date limite d'annulation :
+                        </p>
+
+                        <strong>
+                            @Model.CancellationDeadline.ToString(
+                                "dd MMMM yyyy à HH:mm", culture) UTC
+                        </strong>
+
+                        @if (Model.CanCancel)
+                        {
+                            <p class="status-available">
+                                Le délai d'annulation est encore ouvert.
+                            </p>
+                        }
+                        else
+                        {
+                            <p class="status-unavailable">
+                                Le délai d'annulation est dépassé.
+                            </p>
+                        }
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- TICKET SELECTION -->
+
+        <aside class="booking-sidebar">
+
+            <section class="booking-panel">
+
+                <span class="details-label">
+                    BILLETTERIE
+                </span>
+
+                <h2>Choisissez vos billets</h2>
+
+                @if (Model.MinimumPrice.HasValue)
+                {
+                    <div class="booking-starting-price">
+
+                        <small>À partir de</small>
+
+                        <strong>
+                            @Model.MinimumPrice.Value.ToString("0.##", culture)
+                            <span>DH</span>
+                        </strong>
+
+                    </div>
+                }
+
+                @if (Model.IsSoldOut)
+                {
+                    <div class="booking-alert">
+                        <i class="bi bi-exclamation-circle"></i>
+                        Aucun billet disponible.
+                    </div>
+                }
+                else
+                {
+                    <div class="booking-availability">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        @Model.AvailableTickets billets disponibles
+
+                    </div>
+                }
+
+                <div class="ticket-list">
+
+                    @foreach (var ticket in Model.TicketTypes)
+                    {
+                        <article class="ticket-option"
+                                 data-ticket-id="@ticket.Id"
+                                 data-price="@ticket.Price.ToString(CultureInfo.InvariantCulture)">
+
+                            <div class="ticket-option-header">
+
+                                <div>
+
+                                    <h3>
+                                        <i class="bi bi-ticket-perforated"></i>
+                                        @ticket.Name
+                                    </h3>
+
+                                    @if (ticket.IsSoldOut)
+                                    {
+                                        <small class="status-unavailable">
+                                            Complet
+                                        </small>
+                                    }
+                                    else
+                                    {
+                                        <small class="status-available">
+                                            @ticket.AvailableQuantity disponibles
+                                        </small>
+                                    }
+
+                                </div>
+
+                                <strong class="ticket-price">
+                                    @ticket.Price.ToString("0.##", culture) DH
+                                </strong>
+
+                            </div>
+
+                            <div class="ticket-quantity-row">
+
+                                <label for="quantity-@ticket.Id">
+                                    Quantité
+                                </label>
+
+                                <div class="quantity-control">
+
+                                    <button type="button"
+                                            class="quantity-minus"
+                                            aria-label="Diminuer la quantité"
+                                            disabled>
+                                        <i class="bi bi-dash"></i>
+                                    </button>
+
+                                    <input type="number"
+                                           id="quantity-@ticket.Id"
+                                           class="ticket-quantity"
+                                           min="0"
+                                           max="@Math.Min(6, ticket.AvailableQuantity)"
+                                           value="0"
+                                           readonly />
+
+                                    <button type="button"
+                                            class="quantity-plus"
+                                            aria-label="Augmenter la quantité"
+                                            disabled>
+                                        <i class="bi bi-plus"></i>
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+                        </article>
+                    }
+
+                </div>
+
+                <!-- ORDER SUMMARY -->
+
+                <div class="booking-summary">
+
+                    <div class="summary-row">
+
+                        <span>Nombre de billets</span>
+                        <strong id="totalQuantity">0</strong>
+
+                    </div>
+
+                    <div class="summary-total">
+
+                        <span>Total</span>
+                        <strong id="totalPrice">0 DH</strong>
+
+                    </div>
+
+                </div>
+
+                @if (!Model.CanReserve)
+                {
+                    <button class="booking-button" disabled>
+                        Réservation indisponible
+                    </button>
+                }
+                else if (User.Identity?.IsAuthenticated != true)
+                {
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       asp-route-returnUrl="@Url.Action(
+                           "Details", "Events", new { id = Model.Id })"
+                       class="booking-button">
+
+                        <i class="bi bi-person-lock"></i>
+                        Connectez-vous pour réserver
+
+                    </a>
+                }
+                else if (User.IsInRole("Client"))
+                {
+                    
+@if (TempData["ReservationError"] is string error)
+{
+    <div class="reservation-error" role="alert">
+        <i class="bi bi-exclamation-circle"></i>
+        @error
+    </div>
+}
+
+<form asp-controller="Reservations"
+      asp-action="Create"
+      asp-antiforgery="true"
+      method="post"
+      id="reservationForm">
+
+    <input type="hidden"
+           name="EventId"
+           value="@Model.Id" />
+
+    <div id="reservationItems"></div>
+
+    <button type="submit"
+            id="reserveButton"
+            class="booking-button"
+            disabled>
+
+        <i class="bi bi-ticket-perforated"></i>
+        Réserver mes billets
+
+    </button>
+
+</form>
+
+                }
+                else
+                {
+                    <p class="booking-alert">
+                        La réservation est réservée aux comptes clients.
+                    </p>
+                }
+
+                <div class="booking-security">
+
+                    <i class="bi bi-shield-lock"></i>
+
+                    <span>
+                        Billetterie digitale TAZKARA
+                    </span>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/event-details.js"
+            asp-append-version="true"></script>
+}
