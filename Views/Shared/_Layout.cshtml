@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - TAZKARA</title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <nav class="site-navbar">
+
+            <a class="site-logo"
+               asp-area=""
+               asp-controller="Home"
+               asp-action="Index">
+                TAZKARA<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a asp-area=""
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Accueil
+                </a>
+            </div>
+
+            <div class="nav-account">
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <span class="nav-user">
+                        @User.Identity.Name
+                    </span>
+
+                    <form asp-area=""
+                          asp-controller="Account"
+                          asp-action="Logout"
+                          method="post">
+
+                        <button type="submit"
+                                class="nav-btn nav-outline">
+                            Déconnexion
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <a asp-area=""
+                       asp-controller="Account"
+                       asp-action="Login"
+                       class="nav-btn nav-outline">
+                        Connexion
+                    </a>
+
+                    <a asp-area=""
+                       asp-controller="Account"
+                       asp-action="Register"
+                       class="nav-btn nav-primary">
+                        Inscription
+                    </a>
+                }
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <main class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        © @DateTime.Now.Year TAZKARA. Tous droits réservés.
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

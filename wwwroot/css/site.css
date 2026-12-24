@@ -1,0 +1,163 @@
+:root {
+    --bg: #080b12;
+    --surface: #111827;
+    --primary: #2563eb;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --border: #26354a;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+
+.site-header {
+    background: #0b101b;
+    border-bottom: 1px solid var(--border);
+}
+
+.site-navbar {
+    min-height: 80px;
+    max-width: 1440px;
+    margin: auto;
+    padding: 16px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.site-logo {
+    color: white;
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: 3px;
+    text-decoration: none;
+}
+
+.site-logo span {
+    color: #568cff;
+}
+
+.site-logo:hover {
+    color: white;
+}
+
+/* LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* ACCOUNT */
+
+.nav-account {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-user {
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.nav-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.nav-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: white;
+}
+
+.nav-outline:hover {
+    background: #1e293b;
+    color: white;
+}
+
+.nav-primary {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: white;
+}
+
+.nav-primary:hover {
+    background: #1d4ed8;
+    color: white;
+}
+
+.nav-btn:focus-visible,
+.site-navbar a:focus-visible {
+    outline: 2px solid #75a5ff;
+    outline-offset: 4px;
+}
+
+/* CONTENT */
+
+.site-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 5%;
+}
+
+/* FOOTER */
+
+.site-footer {
+    padding: 24px;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 768px) {
+    .site-navbar {
+        justify-content: center;
+    }
+
+    .nav-account {
+        justify-content: center;
+    }
+
+    .site-main {
+        padding: 25px 16px;
+    }
+}

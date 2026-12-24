@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - TAZKARA</title>
+
+    <link rel="stylesheet"
+          href="~/css/auth.css"
+          asp-append-version="true" />
+</head>
+
+<body class="auth-body">
+
+    <header class="auth-topbar">
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="topbar-brand">
+            TAZKARA<span>.</span>
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="back-link">
+            ← Retour à l'accueil
+        </a>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

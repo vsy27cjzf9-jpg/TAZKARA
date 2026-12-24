@@ -1,0 +1,74 @@
+@model Tazkara.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Connexion";
+}
+
+<div class="auth-page">
+    <section class="auth-card">
+
+        <div class="auth-brand">TAZKARA</div>
+
+        <h1>Bon retour.</h1>
+        <p class="auth-subtitle">
+            Connectez-vous pour accéder à votre espace.
+        </p>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                @TempData["Success"]
+            </div>
+        }
+
+        <form asp-controller="Account"
+              asp-action="Login"
+              method="post">
+
+            <div asp-validation-summary="ModelOnly"
+                 class="text-danger"></div>
+
+            <input asp-for="ReturnUrl" type="hidden" />
+
+            <div class="auth-field">
+                <label asp-for="Email">Adresse e-mail</label>
+                <input asp-for="Email"
+                       placeholder="exemple@email.com"
+                       autocomplete="email" />
+                <span asp-validation-for="Email"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="auth-field">
+                <label asp-for="Password">Mot de passe</label>
+                <input asp-for="Password"
+                       placeholder="Votre mot de passe"
+                       autocomplete="current-password" />
+                <span asp-validation-for="Password"
+                      class="text-danger"></span>
+            </div>
+
+            <label class="auth-checkbox">
+                <input asp-for="RememberMe" />
+                Se souvenir de moi
+            </label>
+
+            <button type="submit" class="auth-button">
+                Se connecter
+            </button>
+
+        </form>
+
+        <p class="auth-footer">
+            Pas encore de compte ?
+            <a asp-controller="Account" asp-action="Register">
+                Inscrivez-vous
+            </a>
+        </p>
+
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

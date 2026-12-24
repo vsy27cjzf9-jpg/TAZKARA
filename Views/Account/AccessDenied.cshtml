@@ -1,0 +1,24 @@
+@{
+    ViewData["Title"] = "Accès refusé";
+}
+
+<div class="auth-page">
+    <section class="auth-card">
+
+        <div class="auth-brand">TAZKARA</div>
+
+        <h1>Accès refusé</h1>
+
+        <p class="auth-subtitle">
+            Vous ne disposez pas des autorisations
+            nécessaires pour accéder à cette page.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="Index"
+           class="auth-button">
+            Retour à l'accueil
+        </a>
+
+    </section>
+</div>
