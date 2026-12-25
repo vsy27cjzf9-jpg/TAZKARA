@@ -1,0 +1,482 @@
+@model Tazkara.ViewModels.OrganizerDashboardViewModel
+@using Tazkara.Models.Enums
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Espace organisateur";
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/organizer-dashboard.css"
+          asp-append-version="true" />
+}
+
+<div class="organizer-dashboard">
+    @if (TempData["OrganizerSuccess"] is string success)
+{
+    <div class="organizer-success" role="status">
+        <i class="bi bi-check-circle-fill"></i>
+        <span>@success</span>
+    </div>
+}
+@if (TempData["OrganizerError"] is string error)
+{
+    <div class="organizer-error" role="alert">
+        <i class="bi bi-exclamation-circle-fill"></i>
+        <span>@error</span>
+    </div>
+}
+
+    <!-- Dashboard header -->
+    <header class="organizer-header">
+        <div>
+            <span class="organizer-tag">
+                <i class="bi bi-grid"></i>
+                ESPACE ORGANISATEUR
+            </span>
+
+            <h1>Bonjour, @Model.OrganizerName</h1>
+
+            <p>
+                Gérez vos événements, suivez vos ventes
+                et analysez vos performances.
+            </p>
+        </div>
+
+        <a asp-controller="Organizer"
+            asp-action="Create"
+            class="organizer-create-btn">
+                <i class="bi bi-plus-circle"></i>
+                Nouvel événement
+        </a>
+    </header>
+
+    <!-- Main statistics -->
+    <section class="organizer-stats">
+
+        <article class="organizer-stat-card">
+            <div class="stat-icon blue">
+                <i class="bi bi-calendar-event"></i>
+            </div>
+            <span>Total des événements</span>
+            <strong>@Model.TotalEvents</strong>
+            <small>Tous les événements</small>
+        </article>
+
+        <article class="organizer-stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-globe"></i>
+            </div>
+            <span>Événements publiés</span>
+            <strong>@Model.PublishedEvents</strong>
+            <small>Statut publié</small>
+        </article>
+
+        <article class="organizer-stat-card">
+            <div class="stat-icon orange">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <span>Brouillons</span>
+            <strong>@Model.DraftEvents</strong>
+            <small>En préparation</small>
+        </article>
+
+        <article class="organizer-stat-card">
+            <div class="stat-icon purple">
+                <i class="bi bi-ticket-perforated"></i>
+            </div>
+            <span>Billets vendus</span>
+            <strong>@Model.TotalTicketsSold</strong>
+            <small>Ventes confirmées</small>
+        </article>
+
+        <article class="organizer-stat-card">
+            <div class="stat-icon cyan">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+            <span>Billets réservés</span>
+            <strong>@Model.TotalTicketsReserved</strong>
+            <small>En attente de paiement</small>
+        </article>
+
+        <article class="organizer-stat-card">
+            <div class="stat-icon green">
+                <i class="bi bi-wallet2"></i>
+            </div>
+            <span>Revenus simulés</span>
+            <strong>
+                @Model.TotalRevenue.ToString("N2", culture) DH
+            </strong>
+            <small>Paiements confirmés</small>
+        </article>
+
+    </section>
+
+    <!-- Performance -->
+    <section class="organizer-performance">
+
+        <article class="performance-card">
+            <div class="performance-heading">
+                <div>
+                    <span class="organizer-tag">
+                        PERFORMANCE
+                    </span>
+                    <h2>Taux de remplissage</h2>
+                </div>
+
+                <strong class="occupancy-value">
+                    @Model.OccupancyRate.ToString("N1", culture) %
+                </strong>
+            </div>
+
+            <div class="occupancy-track"
+                 role="progressbar"
+                 aria-label="Taux de remplissage"
+                 aria-valuenow="@Model.OccupancyRate.ToString(CultureInfo.InvariantCulture)"
+                 aria-valuemin="0"
+                 aria-valuemax="100">
+
+                <div class="occupancy-fill"
+                     style="width: @(Math.Clamp(Model.OccupancyRate, 0, 100).ToString(CultureInfo.InvariantCulture))%">
+                </div>
+
+            </div>
+
+            <div class="performance-details">
+                <div>
+                    <span>Capacité totale</span>
+                    <strong>@Model.TotalCapacity</strong>
+                </div>
+
+                <div>
+                    <span>Billets vendus</span>
+                    <strong>@Model.TotalTicketsSold</strong>
+                </div>
+
+                <div>
+                    <span>Billets disponibles</span>
+                    <strong>@Model.TotalTicketsAvailable</strong>
+                </div>
+            </div>
+        </article>
+
+        <article class="performance-card">
+            <span class="organizer-tag">
+                RÉPARTITION
+            </span>
+
+            <h2>Statut des événements</h2>
+
+            <div class="event-status-list">
+
+                <div class="event-status-row">
+                    <span>
+                        <i class="status-dot published"></i>
+                        Publiés
+                    </span>
+                    <strong>@Model.PublishedEvents</strong>
+                </div>
+
+                <div class="event-status-row">
+                    <span>
+                        <i class="status-dot draft"></i>
+                        Brouillons
+                    </span>
+                    <strong>@Model.DraftEvents</strong>
+                </div>
+
+                <div class="event-status-row">
+                    <span>
+                        <i class="status-dot cancelled"></i>
+                        Annulés
+                    </span>
+                    <strong>@Model.CancelledEvents</strong>
+                </div>
+
+                <div class="event-status-row">
+                    <span>
+                        <i class="status-dot completed"></i>
+                        Terminés
+                    </span>
+                    <strong>@Model.CompletedEvents</strong>
+                </div>
+
+            </div>
+        </article>
+
+    </section>
+
+    <!-- Event management -->
+    <section class="organizer-events-section">
+
+        <div class="organizer-section-heading">
+            <div>
+                <span class="organizer-tag">
+                    GESTION DES ÉVÉNEMENTS
+                </span>
+                <h2>Mes événements</h2>
+                <p>
+                    Retrouvez et gérez tous vos événements.
+                </p>
+            </div>
+
+            <span class="organizer-count">
+                @Model.TotalEvents événement(s)
+            </span>
+        </div>
+
+        @if (!Model.Events.Any())
+        {
+            <div class="organizer-empty">
+                <i class="bi bi-calendar-plus"></i>
+
+                <h3>Aucun événement</h3>
+
+                <p>
+                    Vous n'avez pas encore créé d'événement.
+                    Vos futurs événements apparaîtront ici.
+                </p>
+
+                <button type="button"
+                        class="organizer-primary-btn"
+                        disabled>
+                    <i class="bi bi-plus-lg"></i>
+                    Créer mon premier événement
+                </button>
+            </div>
+        }
+        else
+        {
+            <div class="organizer-event-grid">
+
+                @foreach (var item in Model.Events)
+                {
+                    var statusLabel = item.Status switch
+                    {
+                        EventStatus.Draft => "Brouillon",
+                        EventStatus.Published => "Publié",
+                        EventStatus.Cancelled => "Annulé",
+                        EventStatus.Completed => "Terminé",
+                        _ => "Inconnu"
+                    };
+
+                    var statusClass = item.Status switch
+                    {
+                        EventStatus.Draft => "draft",
+                        EventStatus.Published => "published",
+                        EventStatus.Cancelled => "cancelled",
+                        EventStatus.Completed => "completed",
+                        _ => "unknown"
+                    };
+
+                    var safeImage =
+                        Uri.TryCreate(
+                            item.ImageUrl,
+                            UriKind.Absolute,
+                            out var imageUri)
+                        && imageUri.Scheme == Uri.UriSchemeHttps
+                        && imageUri.Host.Equals(
+                            "images.unsplash.com",
+                            StringComparison.OrdinalIgnoreCase);
+
+                    <article class="organizer-event-card"
+                             data-status="@statusClass">
+
+                        <div class="organizer-event-image">
+
+                            @if (safeImage)
+                            {
+                                <img src="@item.ImageUrl"
+                                     alt="@item.Title"
+                                     loading="lazy"
+                                     referrerpolicy="no-referrer" />
+                            }
+                            else
+                            {
+                                <div class="event-image-placeholder">
+                                    <i class="bi bi-calendar-event"></i>
+                                </div>
+                            }
+
+                            <span class="organizer-status @statusClass">
+                                @statusLabel
+                            </span>
+
+                        </div>
+
+                        <div class="organizer-event-body">
+
+                            <span class="organizer-category">
+                                @item.CategoryName
+                            </span>
+
+                            <h3>@item.Title</h3>
+
+                            <div class="organizer-event-meta">
+                                <span>
+                                    <i class="bi bi-calendar3"></i>
+                                    @item.StartDate.ToString(
+                                        "dd MMMM yyyy", culture)
+                                </span>
+
+                                <span>
+                                    <i class="bi bi-geo-alt"></i>
+                                    @item.City — @item.Location
+                                </span>
+                            </div>
+
+                            <div class="organizer-event-stats">
+
+                                <div>
+                                    <span>Vendus</span>
+                                    <strong>@item.TicketsSold</strong>
+                                </div>
+
+                                <div>
+                                    <span>Réservés</span>
+                                    <strong>@item.TicketsReserved</strong>
+                                </div>
+
+                                <div>
+                                    <span>Disponibles</span>
+                                    <strong>@item.TicketsAvailable</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="event-occupancy">
+                                <div class="event-occupancy-heading">
+                                    <span>Remplissage</span>
+                                    <strong>
+                                        @item.OccupancyRate.ToString(
+                                            "N1", culture) %
+                                    </strong>
+                                </div>
+
+                                <div class="occupancy-track">
+                                    <div class="occupancy-fill"
+                                         style="width: @(Math.Clamp(item.OccupancyRate, 0, 100).ToString(CultureInfo.InvariantCulture))%">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="organizer-event-revenue">
+                                <span>Revenus simulés</span>
+                                <strong>
+                                    @item.Revenue.ToString(
+                                        "N2", culture) DH
+                                </strong>
+                            </div>
+
+                            <div class="organizer-event-actions">
+
+                                @if (item.Status == EventStatus.Published
+                                    && item.StartDate > DateTimeOffset.UtcNow)
+                                {
+                                    <a asp-controller="Events"
+                                       asp-action="Details"
+                                       asp-route-id="@item.Id"
+                                       class="organizer-action-btn">
+                                        <i class="bi bi-eye"></i>
+                                        Voir
+                                    </a>
+                                }
+
+                               @if (item.CanEdit)
+{
+    <a asp-controller="Organizer"
+       asp-action="Edit"
+       asp-route-id="@item.Id"
+       class="organizer-edit-btn">
+        <i class="bi bi-pencil-square"></i>
+        Modifier
+    </a>
+}
+else
+{
+    <button type="button"
+            class="organizer-edit-btn"
+            disabled>
+        <i class="bi bi-pencil-square"></i>
+        Modifier
+    </button>
+}
+
+<a asp-controller="TicketTypes"
+   asp-action="Index"
+   asp-route-eventId="@item.Id"
+   class="organizer-tickets-btn">
+
+    <i class="bi bi-ticket-perforated"></i>
+    Gérer les billets
+
+</a>
+
+
+                                @if (item.CanPublish)
+{
+    <form asp-controller="Organizer"
+          asp-action="Publish"
+          asp-route-id="@item.Id"
+          asp-antiforgery="true"
+          method="post"
+          class="organizer-publish-form"
+          onsubmit="return confirm('Voulez-vous vraiment publier cet événement ?');">
+
+        <button type="submit" class="organizer-publish-btn">
+            <i class="bi bi-globe"></i>
+            Publier
+        </button>
+
+    </form>
+}
+else
+{
+    <button type="button"
+            class="organizer-publish-btn"
+            disabled>
+        <i class="bi bi-globe"></i>
+        Publier
+    </button>
+}
+
+                                @if (item.CanCancel)
+                                {
+                                    <button type="button"
+                                            class="organizer-action-btn danger"
+                                            disabled>
+                                        <i class="bi bi-x-circle"></i>
+                                        Annuler
+                                    </button>
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </article>
+                }
+
+            </div>
+        }
+
+    </section>
+
+    <!-- Information -->
+    <div class="organizer-notice">
+        <i class="bi bi-shield-check"></i>
+
+        <div>
+            <strong>Espace sécurisé</strong>
+
+            <p>
+                Vous avez uniquement accès à vos propres
+                événements et statistiques. Les revenus affichés
+                correspondent à des paiements simulés.
+            </p>
+        </div>
+    </div>
+
+</div>

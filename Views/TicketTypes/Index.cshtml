@@ -1,0 +1,584 @@
+@model Tazkara.ViewModels.TicketManagementViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = "Gestion des billets";
+
+    var culture = CultureInfo.GetCultureInfo("fr-FR");
+
+    var allocationRate = Model.EventCapacity > 0
+        ? Math.Round(
+            (double)Model.AllocatedCapacity /
+            Model.EventCapacity * 100, 1)
+        : 0;
+
+    var progressWidth = Math.Clamp(allocationRate, 0, 100)
+        .ToString(CultureInfo.InvariantCulture);
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/ticket-management.css"
+          asp-append-version="true" />
+}
+
+<div class="ticket-management-page">
+
+    <div class="ticket-breadcrumb">
+        <a asp-controller="Organizer" asp-action="Index">
+            <i class="bi bi-arrow-left"></i>
+            Espace organisateur
+        </a>
+
+        <span>/</span>
+        <span>Gestion des billets</span>
+    </div>
+
+    <header class="ticket-page-header">
+
+        <span class="ticket-eyebrow">
+            BILLETTERIE ET TARIFICATION
+        </span>
+
+        <h1>Gestion des billets</h1>
+
+        <p>@Model.EventTitle</p>
+
+    </header>
+
+    @if (TempData["TicketSuccess"] is string success)
+    {
+        <div class="ticket-alert ticket-success" role="status">
+            <i class="bi bi-check-circle-fill"></i>
+            @success
+        </div>
+    }
+
+    @if (TempData["TicketError"] is string error)
+    {
+        <div class="ticket-alert ticket-error" role="alert">
+            <i class="bi bi-exclamation-circle-fill"></i>
+            @error
+        </div>
+    }
+
+    <!-- Statistics -->
+
+    <section class="ticket-stats-grid">
+
+        <article class="ticket-stat-card">
+            <i class="bi bi-people"></i>
+            <span>Capacité totale</span>
+            <strong>@Model.EventCapacity.ToString("N0", culture)</strong>
+        </article>
+
+        <article class="ticket-stat-card">
+            <i class="bi bi-ticket-perforated"></i>
+            <span>Billets configurés</span>
+            <strong>@Model.AllocatedCapacity.ToString("N0", culture)</strong>
+        </article>
+
+        <article class="ticket-stat-card">
+            <i class="bi bi-grid"></i>
+            <span>Capacité restante</span>
+            <strong>@Model.RemainingCapacity.ToString("N0", culture)</strong>
+        </article>
+
+        <article class="ticket-stat-card">
+            <i class="bi bi-graph-up-arrow"></i>
+            <span>Revenu potentiel</span>
+            <strong>
+                @Model.PotentialRevenue.ToString("N2", culture) DH
+            </strong>
+        </article>
+
+    </section>
+
+    <!-- Capacity allocation -->
+
+    @{
+    var ticketColors = new[]
+    {
+        "#2563eb",
+        "#8b5cf6",
+        "#d97706",
+        "#10b981",
+        "#ec4899",
+        "#06b6d4"
+    };
+}
+
+<section class="ticket-panel capacity-panel">
+
+    <div class="capacity-heading">
+        <div>
+            <h2>Répartition de la capacité</h2>
+            <p>
+                @Model.AllocatedCapacity billets configurés
+                sur @Model.EventCapacity
+            </p>
+        </div>
+
+        <strong>@allocationRate.ToString("N1", culture) %</strong>
+    </div>
+
+    <!-- Segmented progress bar -->
+
+    <div class="capacity-segmented-bar">
+
+        @for (int i = 0; i < Model.TicketTypes.Count; i++)
+        {
+            var ticket = Model.TicketTypes[i];
+
+            var percentage = Model.EventCapacity > 0
+                ? (double)ticket.Capacity / Model.EventCapacity * 100
+                : 0;
+
+            var width = percentage.ToString(
+                "0.######", CultureInfo.InvariantCulture);
+
+            var color = ticketColors[i % ticketColors.Length];
+
+            <div class="capacity-segment"
+                 style="width: @(width)%; background-color: @color;"
+                 title="@ticket.Name : @ticket.Capacity billets">
+            </div>
+        }
+
+    </div>
+
+    <!-- Ticket breakdown -->
+
+    <div class="capacity-legend">
+
+        @for (int i = 0; i < Model.TicketTypes.Count; i++)
+        {
+            var ticket = Model.TicketTypes[i];
+
+            var color = ticketColors[i % ticketColors.Length];
+
+            var percentage = Model.EventCapacity > 0
+                ? (double)ticket.Capacity / Model.EventCapacity * 100
+                : 0;
+
+            <div class="capacity-legend-row">
+
+                <span class="capacity-color-dot"
+                      style="background-color: @color;">
+                </span>
+
+                <span class="capacity-ticket-name">
+                    @ticket.Name
+                </span>
+
+                <span class="capacity-ticket-quantity">
+                    @ticket.Capacity places
+                </span>
+
+                <span class="capacity-ticket-percentage">
+                    @percentage.ToString("N1", culture) %
+                </span>
+
+                <strong class="capacity-ticket-price">
+                    @ticket.Price.ToString("N2", culture) DH
+                </strong>
+
+            </div>
+        }
+
+        @if (Model.RemainingCapacity > 0)
+        {
+            var remainingPercentage = Model.EventCapacity > 0
+                ? (double)Model.RemainingCapacity /
+                  Model.EventCapacity * 100
+                : 0;
+
+            <div class="capacity-legend-row capacity-unallocated">
+
+                <span class="capacity-color-dot"
+                      style="background-color: #334155;">
+                </span>
+
+                <span class="capacity-ticket-name">
+                    Non configurés
+                </span>
+
+                <span class="capacity-ticket-quantity">
+                    @Model.RemainingCapacity places
+                </span>
+
+                <span class="capacity-ticket-percentage">
+                    @remainingPercentage.ToString("N1", culture) %
+                </span>
+
+                <strong class="capacity-ticket-price">—</strong>
+
+            </div>
+        }
+
+    </div>
+
+    <p class="capacity-note">
+        <i class="bi bi-info-circle"></i>
+        La quantité totale des billets ne peut pas dépasser
+        la capacité maximale de l'événement.
+    </p>
+
+</section>
+
+    <div class="ticket-management-layout">
+
+        <!-- Existing ticket types -->
+
+        <section class="ticket-panel">
+
+            <div class="ticket-section-heading">
+                <div>
+                    <h2>Types de billets</h2>
+                    <p>Gérez vos catégories et vos tarifs.</p>
+                </div>
+
+                <span class="ticket-count">
+                    @Model.TicketTypes.Count
+                </span>
+            </div>
+
+            @if (Model.TicketTypes.Count == 0)
+            {
+                <div class="ticket-empty-state">
+
+                    <i class="bi bi-ticket-perforated"></i>
+
+                    <h3>Aucun type de billet</h3>
+
+                    <p>
+                        Ajoutez votre premier type de billet
+                        pour préparer votre événement.
+                    </p>
+
+                </div>
+            }
+            else
+            {
+                <div class="ticket-types-list">
+
+                    @foreach (var item in Model.TicketTypes)
+                    {
+                        <article class="ticket-type-card">
+
+                            <div class="ticket-type-header">
+
+                                <div class="ticket-type-icon">
+                                    <i class="bi bi-ticket-perforated"></i>
+                                </div>
+
+                                <div class="ticket-type-title">
+                                    <h3>@item.Name</h3>
+                                    <span>
+                                        @item.Capacity billets configurés
+                                    </span>
+                                </div>
+
+                                <strong class="ticket-type-price">
+                                    @item.Price.ToString("N2", culture) DH
+                                </strong>
+
+                            </div>
+
+                            <div class="ticket-type-metrics">
+
+                                <div>
+                                    <span>Disponibles</span>
+                                    <strong>@item.AvailableQuantity</strong>
+                                </div>
+
+                                <div>
+                                    <span>Réservés</span>
+                                    <strong>@item.ReservedQuantity</strong>
+                                </div>
+
+                                <div>
+                                    <span>Vendus</span>
+                                    <strong>@item.SoldQuantity</strong>
+                                </div>
+
+                            </div>
+
+                            <div class="ticket-type-revenue">
+                                <span>Revenu potentiel</span>
+
+                                <strong>
+                                    @item.PotentialRevenue.ToString("N2", culture) DH
+                                </strong>
+                            </div>
+
+                            @if (Model.CanManageTickets)
+                            {
+                                <details class="ticket-edit-details">
+
+                                    <summary>
+                                        <i class="bi bi-pencil-square"></i>
+                                        Modifier
+                                    </summary>
+
+                                    <form asp-controller="TicketTypes"
+                                          asp-action="Edit"
+                                          asp-antiforgery="true"
+                                          method="post"
+                                          class="ticket-edit-form">
+
+                                        <input type="hidden"
+                                               name="Id"
+                                               value="@item.Id" />
+
+                                        <input type="hidden"
+                                               name="EventId"
+                                               value="@Model.EventId" />
+
+                                        <div class="ticket-field">
+
+                                            <label for="name-@item.Id">
+                                                Type de billet
+                                            </label>
+
+                                            <input id="name-@item.Id"
+                                                   name="Name"
+                                                   value="@item.Name"
+                                                   maxlength="100"
+                                                   minlength="2"
+                                                   required />
+
+                                        </div>
+
+                                        <div class="ticket-field">
+
+                                            <label for="price-@item.Id">
+                                                Prix unitaire (DH)
+                                            </label>
+
+                                            <input id="price-@item.Id"
+                                                   name="Price"
+                                                   type="number"
+                                                   min="0"
+                                                   max="1000000"
+                                                   step="0.01"
+                                                   value="@item.Price.ToString("0.00", CultureInfo.InvariantCulture)"
+                                                   required />
+
+                                        </div>
+
+                                        <div class="ticket-field">
+
+                                            <label for="capacity-@item.Id">
+                                                Quantité
+                                            </label>
+
+                                            <input id="capacity-@item.Id"
+                                                   name="Capacity"
+                                                   type="number"
+                                                   min="1"
+                                                   max="1000000"
+                                                   value="@item.Capacity"
+                                                   required />
+
+                                        </div>
+
+                                        <button type="submit"
+                                                class="ticket-primary-btn">
+                                            <i class="bi bi-check-circle"></i>
+                                            Enregistrer
+                                        </button>
+
+                                    </form>
+
+                                </details>
+
+                                <form asp-controller="TicketTypes"
+                                      asp-action="Delete"
+                                      asp-antiforgery="true"
+                                      method="post"
+                                      class="ticket-delete-form"
+                                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce type de billet ?');">
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@item.Id" />
+
+                                    <input type="hidden"
+                                           name="eventId"
+                                           value="@Model.EventId" />
+
+                                    <button type="submit"
+                                            class="ticket-delete-btn">
+
+                                        <i class="bi bi-trash"></i>
+                                        Supprimer
+
+                                    </button>
+
+                                </form>
+                            }
+
+                        </article>
+                    }
+
+                </div>
+            }
+
+        </section>
+
+        <!-- Add ticket sidebar -->
+
+        <aside class="ticket-management-sidebar">
+
+            <section class="ticket-panel">
+
+                <div class="ticket-section-heading">
+
+                    <div>
+                        <h2>Nouveau type de billet</h2>
+                        <p>Configurez une nouvelle catégorie.</p>
+                    </div>
+
+                </div>
+
+                @if (Model.CanManageTickets &&
+                     Model.RemainingCapacity > 0)
+                {
+                    <form asp-controller="TicketTypes"
+                          asp-action="Create"
+                          asp-antiforgery="true"
+                          method="post">
+
+                        <input type="hidden"
+                               name="EventId"
+                               value="@Model.EventId" />
+
+                        <div class="ticket-field">
+
+                            <label for="newTicketName">
+                                Type de billet
+                            </label>
+
+                            <input id="newTicketName"
+                                   name="Name"
+                                   placeholder="Ex : Standard, VIP..."
+                                   minlength="2"
+                                   maxlength="100"
+                                   required />
+
+                        </div>
+
+                        <div class="ticket-field">
+
+                            <label for="newTicketPrice">
+                                Prix unitaire (DH)
+                            </label>
+
+                            <input id="newTicketPrice"
+                                   name="Price"
+                                   type="number"
+                                   min="0"
+                                   max="1000000"
+                                   step="0.01"
+                                   placeholder="150.00"
+                                   required />
+
+                            <small>
+                                Saisissez 0 pour un billet gratuit.
+                            </small>
+
+                        </div>
+
+                        <div class="ticket-field">
+
+                            <label for="newTicketCapacity">
+                                Quantité
+                            </label>
+
+                            <input id="newTicketCapacity"
+                                   name="Capacity"
+                                   type="number"
+                                   min="1"
+                                   max="@Model.RemainingCapacity"
+                                   placeholder="100"
+                                   required />
+
+                            <small>
+                                Capacité restante :
+                                @Model.RemainingCapacity billets.
+                            </small>
+
+                        </div>
+
+                        <button type="submit"
+                                class="ticket-primary-btn">
+
+                            <i class="bi bi-plus-circle"></i>
+                            Ajouter le type de billet
+
+                        </button>
+
+                    </form>
+                }
+                else
+                {
+                    <div class="ticket-info">
+
+                        <i class="bi bi-lock"></i>
+
+                        @if (!Model.CanManageTickets)
+                        {
+                            <span>
+                                Cet événement ne peut plus être modifié.
+                            </span>
+                        }
+                        else
+                        {
+                            <span>
+                                Toute la capacité de l'événement
+                                a été configurée.
+                            </span>
+                        }
+
+                    </div>
+                }
+
+            </section>
+
+            <section class="ticket-panel">
+
+                <h2>Informations importantes</h2>
+
+                <div class="ticket-guidelines">
+
+                    <p>
+                        <i class="bi bi-shield-check"></i>
+                        Seuls les brouillons peuvent être modifiés.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-check-circle"></i>
+                        Chaque type de billet doit avoir un nom unique.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-people"></i>
+                        Respectez la capacité maximale de l'événement.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-cash-stack"></i>
+                        Le revenu potentiel représente les ventes
+                        théoriques de tous les billets.
+                    </p>
+
+                </div>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</div>

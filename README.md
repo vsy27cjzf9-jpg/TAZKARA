@@ -439,6 +439,67 @@ TAZKARA features a modern dark interface designed around:
 - Personalized customer dashboards.
 - Accessible navigation and status indicators.
 
+## Organizer Management Module
+
+The organizer module provides a dedicated workspace for managing events, ticket categories, pricing, capacity, and publication.
+
+### Implemented Features
+
+- Dedicated organizer dashboard with event and revenue indicators.
+- Event creation and editing with server-side validation.
+- Event lifecycle management using draft and published statuses.
+- Dynamic ticket categories, including Standard, VIP, and Premium.
+- Custom ticket pricing and capacity allocation.
+- Visual representation of ticket capacity distribution.
+- Prevention of duplicate ticket categories and capacity overflow.
+- Event publication backend with business-rule validation.
+- Publication interface with confirmation dialog.
+- Responsive dark-themed organizer interface.
+
+### Security and Data Integrity
+
+- Role-based authorization using ASP.NET Core Identity.
+- Organizer ownership verification.
+- Protection against unauthorized event modifications.
+- Anti-forgery token validation for POST operations.
+- Server-side validation of submitted information.
+- Serializable PostgreSQL transactions for critical operations.
+- Secure event status transitions through encapsulated domain methods.
+- Prevention of ticket configuration changes after publication.
+
+### Current Development Status
+
+| Module | Status |
+|---|---|
+| Authentication and authorization | Implemented |
+| Public event catalog | Implemented |
+| Event details | Implemented |
+| Reservation management | Implemented |
+| Simulated payments | Implemented |
+| Electronic tickets and QR codes | Implemented |
+| PDF ticket generation | Implemented |
+| Client dashboard | Implemented |
+| Organizer dashboard | Implemented |
+| Event creation and editing | Implemented |
+| Ticket pricing and capacity management | Implemented |
+| Event publication | Implemented — testing pending |
+| Event cancellation and refunds | Planned |
+| Advanced organizer analytics | Planned |
+| Agent assignment | Planned |
+| QR code ticket validation | Planned |
+| Administration dashboard | Planned |
+| Final security audit | Planned |
+
+### Development Milestone — December 25, 2026
+
+The organizer management module has reached its event publication stage. Event creation, editing, ticket configuration, and capacity management have been implemented and functionally tested.
+
+The publication backend compiles successfully, and the publication interface is operational. End-to-end publication testing, concurrent-operation testing, and additional security validation remain pending.
+
+The next development milestone will focus on completing event publication, cancellation workflows, organizer analytics, and agent management.
+
+> TAZKARA is an academic project under active development. Payments are simulated, and the application is not yet intended for production deployment.
+
 ## Development Roadmap
 
 ### Completed

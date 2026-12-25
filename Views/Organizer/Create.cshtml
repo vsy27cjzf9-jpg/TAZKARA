@@ -1,0 +1,293 @@
+@model Tazkara.ViewModels.CreateEventViewModel
+
+@{
+    ViewData["Title"] = "Créer un événement";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/organizer-form.css"
+          asp-append-version="true" />
+}
+
+<div class="organizer-form-page">
+
+    <div class="form-breadcrumb">
+        <a asp-controller="Organizer" asp-action="Index">
+            <i class="bi bi-arrow-left"></i>
+            Espace organisateur
+        </a>
+        <span>/</span>
+        <span>Nouvel événement</span>
+    </div>
+
+    <header class="form-page-header">
+        <span class="form-eyebrow">GESTION DES ÉVÉNEMENTS</span>
+        <h1>Créer un événement</h1>
+        <p>
+            Configurez votre prochain événement et préparez
+            sa mise en ligne sur TAZKARA.
+        </p>
+    </header>
+
+    <form asp-controller="Organizer"
+          asp-action="Create"
+          asp-antiforgery="true"
+          method="post">
+
+        <div asp-validation-summary="ModelOnly"
+             class="form-validation-summary"></div>
+
+        <div class="event-form-layout">
+
+            <div class="event-form-main">
+
+                <!-- General information -->
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <i class="bi bi-info-circle"></i>
+                        <div>
+                            <h2>Informations générales</h2>
+                            <p>Présentez votre événement.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="Title"></label>
+                        <input asp-for="Title"
+                               placeholder="Ex : Morocco Music Festival"
+                               maxlength="200" />
+                        <span asp-validation-for="Title"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="Description"></label>
+                        <textarea asp-for="Description"
+                                  rows="7"
+                                  maxlength="5000"
+                                  placeholder="Décrivez votre événement...">
+                        </textarea>
+                        <span asp-validation-for="Description"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="CategoryId"></label>
+
+                        <select asp-for="CategoryId"
+                                asp-items="Model.Categories">
+                            <option value="">
+                                Sélectionner une catégorie
+                            </option>
+                        </select>
+
+                        <span asp-validation-for="CategoryId"></span>
+                    </div>
+
+                </section>
+
+                <!-- Location -->
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <h2>Localisation</h2>
+                            <p>Indiquez où se déroulera l'événement.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label asp-for="City"></label>
+                            <input asp-for="City"
+                                   placeholder="Ex : Rabat" />
+                            <span asp-validation-for="City"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label asp-for="Location"></label>
+                            <input asp-for="Location"
+                                   placeholder="Ex : Théâtre Mohammed V" />
+                            <span asp-validation-for="Location"></span>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Scheduling -->
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <i class="bi bi-calendar-event"></i>
+                        <div>
+                            <h2>Dates et horaires</h2>
+                            <p>Planifiez votre événement.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+
+                        <div class="form-field">
+                            <label asp-for="StartDate"></label>
+                            <input asp-for="StartDate"
+                                   type="datetime-local"
+                                   asp-format="{0:yyyy-MM-ddTHH:mm}" />
+                            <span asp-validation-for="StartDate"></span>
+                        </div>
+
+                        <div class="form-field">
+                            <label asp-for="EndDate"></label>
+                            <input asp-for="EndDate"
+                                   type="datetime-local"
+                                   asp-format="{0:yyyy-MM-ddTHH:mm}" />
+                            <span asp-validation-for="EndDate"></span>
+                        </div>
+
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="CancellationDeadline"></label>
+
+                        <input asp-for="CancellationDeadline"
+                               type="datetime-local"
+                               asp-format="{0:yyyy-MM-ddTHH:mm}" />
+
+                        <span asp-validation-for="CancellationDeadline">
+                        </span>
+
+                        <small>
+                            Date limite pour les demandes d'annulation.
+                        </small>
+                    </div>
+
+                    <div class="form-info">
+                        <i class="bi bi-clock"></i>
+                        Les horaires sont exprimés dans le fuseau
+                        horaire du Maroc.
+                    </div>
+
+                </section>
+
+                <!-- Event image -->
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <i class="bi bi-image"></i>
+                        <div>
+                            <h2>Image de couverture</h2>
+                            <p>Personnalisez votre événement.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="ImageUrl"></label>
+
+                        <input asp-for="ImageUrl"
+                               type="url"
+                               placeholder="https://images.unsplash.com/..." />
+
+                        <span asp-validation-for="ImageUrl"></span>
+
+                        <small>
+                            Facultatif. Seules les images HTTPS
+                            provenant de images.unsplash.com sont autorisées.
+                        </small>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="event-form-sidebar">
+
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <i class="bi bi-people"></i>
+                        <div>
+                            <h2>Capacité</h2>
+                            <p>Nombre maximal de participants.</p>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label asp-for="Capacity"></label>
+
+                        <input asp-for="Capacity"
+                               type="number"
+                               min="1"
+                               max="1000000" />
+
+                        <span asp-validation-for="Capacity"></span>
+                    </div>
+
+                </section>
+
+                <section class="form-panel">
+
+                    <div class="panel-heading">
+                        <i class="bi bi-file-earmark-text"></i>
+                        <div>
+                            <h2>Statut de l'événement</h2>
+                        </div>
+                    </div>
+
+                    <span class="draft-badge">
+                        <i class="bi bi-pencil-square"></i>
+                        Brouillon
+                    </span>
+
+                    <p class="draft-description">
+                        Votre événement ne sera pas visible
+                        publiquement avant sa publication.
+                    </p>
+
+                </section>
+
+                <section class="form-panel">
+
+                    <h2>Prochaines étapes</h2>
+
+                    <div class="creation-steps">
+
+                        <div class="creation-step current">
+                            <span>1</span>
+                            Créer l'événement
+                        </div>
+
+                        <div class="creation-step">
+                            <span>2</span>
+                            Configurer les billets
+                        </div>
+
+                        <div class="creation-step">
+                            <span>3</span>
+                            Publier l'événement
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <button type="submit" class="create-event-btn">
+                    <i class="bi bi-plus-circle"></i>
+                    Créer l'événement
+                </button>
+
+                <a asp-controller="Organizer"
+                   asp-action="Index"
+                   class="cancel-event-btn">
+                    Annuler
+                </a>
+
+            </aside>
+
+        </div>
+
+    </form>
+
+</div>

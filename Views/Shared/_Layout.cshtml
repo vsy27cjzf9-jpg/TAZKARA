@@ -90,6 +90,14 @@
                         </a>
                     }
 
+@if (SignInManager.IsSignedIn(User) && User.IsInRole("Organizer"))
+{
+    <a asp-controller="Organizer" asp-action="Index">
+        <i class="bi bi-speedometer2"></i>
+        Espace organisateur
+    </a>
+}
+
                 </div>
 
                 <div class="nav-actions">
